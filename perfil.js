@@ -102,7 +102,7 @@ toggleSwitches.forEach(toggle => {
     toggle.addEventListener('click', function() {
         this.classList.toggle('active');
         
-        // Feedback visual
+        // Opcional: Feedback visual ou salvar preferência
         const preferenceLabel = this.parentElement.querySelector('.preference-label');
         if (preferenceLabel) {
             const isActive = this.classList.contains('active');
@@ -111,22 +111,22 @@ toggleSwitches.forEach(toggle => {
     });
 });
 
-// ==================== BOTÕES DE EDIÇÃO COM LINKS ====================
+// ==================== BOTÕES DE EDIÇÃO ====================
 const editButtons = document.querySelectorAll('.edit-btn');
 
 editButtons.forEach(button => {
-    button.addEventListener('click', function(e) {
+    button.addEventListener('click', function() {
+        const cardTitle = this.closest('.section-card').querySelector('h2').textContent.trim();
+        
         // Animação de clique
         this.style.transform = 'scale(0.95)';
         setTimeout(() => {
             this.style.transform = 'scale(1)';
         }, 100);
         
-        // Log da ação (opcional)
-        const action = this.getAttribute('data-action');
-        if (action) {
-            console.log(`Ação: ${action}`);
-        }
+        // Você pode adicionar aqui a lógica de edição
+        console.log(`Botão clicado: ${cardTitle}`);
+        alert(`Funcionalidade "${this.textContent}" em desenvolvimento!`);
     });
 });
 
@@ -140,11 +140,8 @@ orderItems.forEach(item => {
         
         console.log(`Pedido selecionado: ${orderName} - ${orderPrice}`);
         
-        // Feedback visual
-        this.style.transform = 'scale(0.98)';
-        setTimeout(() => {
-            this.style.transform = 'translateX(5px)';
-        }, 100);
+        // Opcional: Mostrar detalhes do pedido
+        alert(`Detalhes do Pedido:\n${orderName}\n${orderPrice}`);
     });
 });
 
@@ -180,6 +177,7 @@ navLinks.forEach(link => {
 });
 
 // ==================== ANIMAÇÃO DE ENTRADA ====================
+// Adiciona animação quando os elementos entram na viewport
 const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
@@ -214,6 +212,7 @@ window.addEventListener('load', () => {
 });
 
 // ==================== PREVENÇÃO DE ERROS ====================
+// Verificar se elementos essenciais existem
 if (!carousel) {
     console.warn('⚠️ Carrossel não encontrado. Verifique o HTML.');
 }

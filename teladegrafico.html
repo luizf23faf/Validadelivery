@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Validade Delivery - Perfil</title>
+
+  <!-- Fonte Instagram Sans -->
+  <link href="https://fonts.cdnfonts.com/css/instagram-sans" rel="stylesheet">
+
+  <style>
+    /* ===================================
+       CONFIGURAÇÃO GLOBAL E TIPOGRAFIA
+    ====================================*/
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    html, body, input, button, textarea, svg text {
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    body {
+      background: #E8E8E8;
+      min-height: 100vh;
+      padding: 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ===================================
+       DECORAÇÕES DE FUNDO
+    ====================================*/
+    .bg-decoration {
+      position: fixed;
+      opacity: 0.35;
+      z-index: 0;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bg-circle-blue-1 { width: 120px; height: 120px; background: #C1D9E8; border-radius: 50%; top: 50px; left: 30px; animation: float 5s ease-in-out infinite; }
+    .bg-circle-pink-1 { width: 100px; height: 100px; background: #FFB6D9; border-radius: 50%; top: 80px; left: 180px; animation: float 7s ease-in-out infinite; }
+    .bg-circle-pink-2 { width: 80px; height: 80px; background: #FFB6D9; border-radius: 50%; top: 200px; left: 100px; opacity: 0.25; animation: float 6s ease-in-out infinite; }
+    .bg-circle-beige-1 { width: 90px; height: 90px; background: #F5DEB3; border-radius: 50%; bottom: 150px; left: 50px; animation: float 8s ease-in-out infinite; }
+    .bg-circle-beige-2 { width: 110px; height: 110px; background: #F5DEB3; border-radius: 50%; bottom: 100px; left: 200px; animation: float 6.5s ease-in-out infinite; }
+    .bg-circle-pink-3 { width: 130px; height: 130px; background: #FFB6D9; border-radius: 50%; top: 100px; right: 150px; animation: float 7.5s ease-in-out infinite; }
+    .bg-circle-blue-2 { width: 95px; height: 95px; background: #C1D9E8; border-radius: 50%; top: 250px; right: 250px; animation: float 5.5s ease-in-out infinite; }
+    .bg-circle-pink-4 { width: 110px; height: 110px; background: #FFB6D9; border-radius: 50%; bottom: 200px; right: 200px; animation: float 6s ease-in-out infinite; }
+
+    .bg-dots-top { top: 20px; left: 80px; width: 70px; height: 70px; background: repeating-radial-gradient(circle at 5px 5px, #8B7EC8 0px, #8B7EC8 2px, transparent 2px, transparent 12px); opacity: 0.4; }
+    .bg-dots-right { top: 50px; right: 100px; width: 80px; height: 80px; background: repeating-radial-gradient(circle at 5px 5px, #FFA500 0px, #FFA500 2px, transparent 2px, transparent 12px); opacity: 0.4; }
+    .bg-dots-bottom { bottom: 150px; right: 120px; width: 60px; height: 60px; background: repeating-radial-gradient(circle at 5px 5px, #8B7EC8 0px, #8B7EC8 2px, transparent 2px, transparent 10px); opacity: 0.4; }
+
+    .bg-triangle-top { top: 30px; left: 200px; width: 0; height: 0; border-left: 30px solid transparent; border-right: 30px solid transparent; border-bottom: 50px solid #F5DEB3; opacity: 0.4; }
+    .bg-triangle-bottom { bottom: 120px; left: 150px; width: 0; height: 0; border-left: 25px solid transparent; border-right: 25px solid transparent; border-bottom: 40px solid #FFC97E; opacity: 0.4; }
+    .bg-square { top: 200px; right: 50px; width: 70px; height: 70px; background: #C1D9E8; opacity: 0.4; animation: rotate 20s linear infinite; }
+
+    /* ===================================
+       CONTAINER PRINCIPAL
+    ====================================*/
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===================================
+       CARTÃO DE PERFIL
+    ====================================*/
+    .profile-card {
+      background: linear-gradient(135deg, #FFA500 0%, #FF8C42 100%);
+      border-radius: 35px;
+      padding: 60px 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      min-height: 500px;
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    .profile-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5B8C6F 0%, #4A7C59 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .profile-avatar-inner {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3D5E4A 0%, #2D4A37 100%);
+    }
+
+    .profile-name {
+      width: 100%;
+      max-width: 280px;
+      background: white;
+      border-radius: 30px;
+      padding: 15px 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .profile-name input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      font-weight: 600;
+      color: #4A7C59;
+      text-align: center;
+      outline: none;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    .profile-name input::placeholder {
+      color: rgba(74, 124, 89, 0.5);
+    }
+
+    .profile-info {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      animation: fadeIn 1s ease-out 0.3s both;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #5B8C6F 0%, #4A7C59 100%);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .info-content h3 {
+      font-size: 14px;
+      color: #888;
+      font-weight: 500;
+      margin-bottom: 5px;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    .info-content p {
+      font-size: 20px;
+      color: #4A7C59;
+      font-weight: 700;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    /* ===================================
+       CARTÃO DO GRÁFICO
+    ====================================*/
+    .chart-card {
+      background: linear-gradient(135deg, #FF6B9D 0%, #FF8FB3 100%);
+      border-radius: 35px;
+      padding: 50px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      animation: slideInRight 0.8s ease-out;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .chart-title {
+      font-size: 48px;
+      color: rgba(91, 76, 120, 0.7);
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    .chart-stats {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 20px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .chart-stats-label {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 5px;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    .chart-stats-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #FF6B9D;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    .chart-container { 
+      height: 400px;
+      flex: 1;
+    }
+    
+    .chart-svg { width: 100%; height: 100%; }
+    .chart-line { fill: none; stroke: #5ECFCF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-line-regular { fill: none; stroke: #4CAF50; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 8, 5; }
+    .chart-point { fill: #5ECFCF; }
+    .chart-point-regular { fill: #4CAF50; }
+    .chart-grid { stroke: rgba(91, 76, 120, 0.15); stroke-width: 1; }
+    .chart-label, .chart-axis-label {
+      fill: rgba(91, 76, 120, 0.7);
+      font-size: 16px;
+      font-weight: 500;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    .chart-axis-label {
+      font-size: 14px;
+    }
+
+    /* Forçar fonte no SVG */
+    svg text {
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    .chart-legend {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+      animation: fadeIn 1s ease-out 0.5s both;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 20px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+    }
+    
+    .legend-color.economy {
+      background: #5ECFCF;
+    }
+    
+    .legend-color.regular {
+      background: #4CAF50;
+    }
+
+    .legend-text {
+      font-size: 14px;
+      color: rgba(91, 76, 120, 0.7);
+      font-weight: 600;
+      font-family: 'Instagram Sans', sans-serif !important;
+    }
+
+    /* ===================================
+       RESPONSIVIDADE
+    ====================================*/
+    @media (max-width: 1200px) {
+      .container { grid-template-columns: 1fr; gap: 30px; }
+      .profile-card { min-height: auto; }
+      .chart-header { flex-direction: column; gap: 20px; }
+    }
+
+    @media (max-width: 768px) {
+      body { padding: 20px; }
+      .chart-title { font-size: 32px; }
+      .chart-card { padding: 30px; }
+      .profile-card { padding: 40px 30px; }
+      .chart-stats-value { font-size: 24px; }
+      .chart-legend { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorações de fundo -->
+  <div class="bg-decoration bg-circle-blue-1"></div>
+  <div class="bg-decoration bg-circle-pink-1"></div>
+  <div class="bg-decoration bg-circle-pink-2"></div>
+  <div class="bg-decoration bg-circle-beige-1"></div>
+  <div class="bg-decoration bg-circle-beige-2"></div>
+  <div class="bg-decoration bg-circle-pink-3"></div>
+  <div class="bg-decoration bg-circle-blue-2"></div>
+  <div class="bg-decoration bg-circle-pink-4"></div>
+  <div class="bg-decoration bg-dots-top"></div>
+  <div class="bg-decoration bg-dots-right"></div>
+  <div class="bg-decoration bg-dots-bottom"></div>
+  <div class="bg-decoration bg-triangle-top"></div>
+  <div class="bg-decoration bg-triangle-bottom"></div>
+  <div class="bg-decoration bg-square"></div>
+
+  <!-- Container principal -->
+  <div class="container">
+    <!-- Cartão de Perfil -->
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <div class="profile-avatar-inner"></div>
+      </div>
+      <div class="profile-name">
+        <input type="text" value="" maxlength="30">
+      </div>
+
+      <!-- Informações do Perfil -->
+      <div class="profile-info">
+        <div class="info-card">
+          <div class="info-icon">🍐</div>
+          <div class="info-content">
+            <h3>Total de Pontos</h3>
+            <p>1.899</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🍕</div>
+          <div class="info-content">
+            <h3>Comidas</h3>
+            <p>45</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📦</div>
+          <div class="info-content">
+            <h3>Caixas Recebidas</h3>
+            <p>12</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cartão do Gráfico -->
+    <div class="chart-card">
+      <div class="chart-header">
+        <h2 class="chart-title">Economias</h2>
+        <div class="chart-stats">
+          <div class="chart-stats-label">Economia Total</div>
+          <div class="chart-stats-value">R$ 165</div>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <svg class="chart-svg" viewBox="0 0 800 400" preserveAspectRatio="xMidYMid meet">
+          <!-- Eixos -->
+          <line class="chart-grid" x1="80" y1="80" x2="80" y2="320" />
+          <line class="chart-grid" x1="80" y1="320" x2="750" y2="320" />
+          
+          <!-- Linhas horizontais -->
+          <line class="chart-grid" x1="80" y1="80" x2="750" y2="80" />
+          <line class="chart-grid" x1="80" y1="140" x2="750" y2="140" />
+          <line class="chart-grid" x1="80" y1="200" x2="750" y2="200" />
+          <line class="chart-grid" x1="80" y1="260" x2="750" y2="260" />
+          
+          <!-- Labels eixo Y -->
+          <text class="chart-axis-label" x="55" y="85">40</text>
+          <text class="chart-axis-label" x="55" y="145">30</text>
+          <text class="chart-axis-label" x="55" y="205">20</text>
+          <text class="chart-axis-label" x="55" y="265">10</text>
+          <text class="chart-axis-label" x="65" y="325">0</text>
+          
+          <!-- Linha do gráfico - Gasto no Site -->
+          <polyline class="chart-line" points="130,290 220,230 310,170 400,200 490,110 580,260 670,250" />
+          
+          <!-- Linha do gráfico - Gasto Fora do Site -->
+          <polyline class="chart-line-regular" points="130,200 220,170 310,140 400,155 490,95 580,185 670,180" />
+          
+          <!-- Pontos - Gasto no Site -->
+          <circle class="chart-point" cx="130" cy="290" r="5" />
+          <circle class="chart-point" cx="220" cy="230" r="5" />
+          <circle class="chart-point" cx="310" cy="170" r="5" />
+          <circle class="chart-point" cx="400" cy="200" r="5" />
+          <circle class="chart-point" cx="490" cy="110" r="5" />
+          <circle class="chart-point" cx="580" cy="260" r="5" />
+          <circle class="chart-point" cx="670" cy="250" r="5" />
+          
+          <!-- Pontos - Gasto Fora do Site -->
+          <circle class="chart-point-regular" cx="130" cy="200" r="5" />
+          <circle class="chart-point-regular" cx="220" cy="170" r="5" />
+          <circle class="chart-point-regular" cx="310" cy="140" r="5" />
+          <circle class="chart-point-regular" cx="400" cy="155" r="5" />
+          <circle class="chart-point-regular" cx="490" cy="95" r="5" />
+          <circle class="chart-point-regular" cx="580" cy="185" r="5" />
+          <circle class="chart-point-regular" cx="670" cy="180" r="5" />
+
+          <!-- Labels eixo X -->
+          <text class="chart-label" x="115" y="355">Jan</text>
+          <text class="chart-label" x="210" y="355">Fev</text>
+          <text class="chart-label" x="300" y="355">Mar</text>
+          <text class="chart-label" x="390" y="355">Abr</text>
+          <text class="chart-label" x="480" y="355">Mai</text>
+          <text class="chart-label" x="570" y="355">Jun</text>
+          <text class="chart-label" x="655" y="355">Jul</text>
+        </svg>
+      </div>
+
+      <!-- Legenda do gráfico -->
+      <div class="chart-legend">
+        <div class="legend-item">
+          <div class="legend-color economy"></div>
+          <span class="legend-text">Gasto no Site</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color regular"></div>
+          <span class="legend-text">Gasto Fora do Site</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

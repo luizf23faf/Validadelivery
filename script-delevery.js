@@ -607,7 +607,7 @@ async function handleLoginSubmit(event) {
       
       // Redirecionar após delay
       setTimeout(() => {
-        window.location.href = 'teladepedidos.html';
+        window.location.href = 'mvv.html';
       }, CONFIG.REDIRECT_DELAY);
       
     } else {
@@ -665,7 +665,7 @@ async function handleSocialLogin(event) {
       showNotification(`Login com ${provider} realizado!`, 'success', 2000);
       
       setTimeout(() => {
-        window.location.href = 'teladepedidos.html';
+        window.location.href = 'mvv.html';
       }, CONFIG.REDIRECT_DELAY);
     } else {
       showNotification(`Falha ao conectar com ${provider}`, 'error');

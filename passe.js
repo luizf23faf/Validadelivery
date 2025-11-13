@@ -1,4 +1,4 @@
-// ==================== 🎯 CONFIGURAÇÃO GLOBAL APRIMORADA ====================
+// ==================== 🎯 CONFIGURAÇÃO GLOBAL ====================
 const APP_CONFIG = {
   ANIMATION_DELAY: 2000,
   NOTIFICATION_DURATION: 5000,
@@ -15,8 +15,7 @@ const APP_CONFIG = {
   RETRY_DELAY: 1500,
   MAX_NOTIFICATION_QUEUE: 5,
   PERFORMANCE_THRESHOLD: 3000, // ms
-  VERSION: '2.2.0', // Versão atualizada
-  ENV: (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'development' : 'production',
+  VERSION: '2.1.0',
 };
 
 // ==================== 🛡️ GERENCIADOR DE ESTADO APRIMORADO ====================
@@ -192,6 +191,7 @@ class PaymentState {
       sessionStorage.setItem('paymentState', JSON.stringify(data));
     } catch (error) {
       Logger.error('Erro ao salvar estado:', error);
+      // Fallback: tentar limpar storage antigo
       try {
         sessionStorage.clear();
       } catch (clearError) {
@@ -328,7 +328,7 @@ class DOMManager {
     const element = this.get(key);
     if (element) {
       // Sanitize HTML para prevenir XSS
-      element.innerHTML = this.#sanitizeHTML(html);
+      element.innerHTML = DOMPurify?.sanitize(html) || this.#sanitizeHTML(html);
     }
   }
 
@@ -779,7 +779,7 @@ class ModalManager {
       dom.setHTML('btnConfirm', '<i class="fas fa-check" aria-hidden="true"></i> Ativar Plano Gratuito');
     } else {
       if (form) form.style.display = 'block';
-      dom.setHTML('btnConfirm', ' Confirmar Pagamento');
+      dom.setHTML('btnConfirm', '<i class="fas fa-lock" aria-hidden="true"></i> Confirmar Pagamento');
     }
   }
 
@@ -1509,7 +1509,7 @@ class Analytics {
 class Logger {
   static #logs = [];
   static #maxLogs = 100;
-  static #isDevelopment = APP_CONFIG.ENV === 'development';
+  static #isDevelopment = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
   static #logLevels = { log: 0, warn: 1, error: 2 };
   static #minLevel = 0;
 
@@ -2211,7 +2211,7 @@ class App {
       
       Logger.log('%c💳 Sistema de Passes Carregado com Sucesso!', 'color: #10b981; font-size: 18px; font-weight: bold;');
       
-      if (APP_CONFIG.ENV === 'development') {
+      if (Logger._isDevelopment) {
         Logger.log('🌐 Browser Info:', Utils.getBrowserInfo());
         setTimeout(() => PerformanceMonitor.logMetrics(), 3000);
       }
@@ -2341,7 +2341,7 @@ if (document.readyState === 'loading') {
 }
 
 // ==================== 🔍 EXPORTS PARA DEBUG ====================
-if (APP_CONFIG.ENV === 'development') {
+if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
   window.ValidaDelivery = {
     state,
     dom,
@@ -2358,7 +2358,6 @@ if (APP_CONFIG.ENV === 'development') {
     ErrorManager,
     App,
     version: APP_CONFIG.VERSION,
-    config: APP_CONFIG,
   };
 
   console.log('%c🔧 Debug Mode Ativado', 'color: #f59e0b; font-size: 14px; font-weight: bold;');
@@ -2370,4 +2369,4 @@ if (APP_CONFIG.ENV === 'development') {
   console.log('%c  • PerformanceMonitor.getMetrics() - Métricas', 'color: #6b7280; font-size: 11px;');
 }
 
-// ==================== ✨ FIM DO JAVASCRIPT OTIMIZADO v2.2.0 ==================== //
+// ==================== ✨ FIM DO JAVASCRIPT SUPER MELHORADO ==================== //

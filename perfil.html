@@ -1,40 +1,640 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perfil - Validade Delivery</title>
-    <link rel="stylesheet" href="perfil.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.cdnfonts.com/css/instagram-sans" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==================== Fonte Instagram Sans ==================== */
+        @import url('https://fonts.cdnfonts.com/css/instagram-sans');
+
+        /* ==================== Reset e Variáveis ==================== */
+        :root {
+            /* Cores Primárias */
+            --primary: #f28c00;
+            --primary-light: #ff9f24;
+            --primary-dark: #d97b00;
+            --secondary: #6ea56f;
+            --secondary-dark: #5a8f5b;
+            --secondary-light: #8bc48c;
+
+            /* Cores de Destaque */
+            --accent: #f95d8b;
+            --accent-light: #ff7ba5;
+            --accent-dark: #e04872;
+            --highlight: #64b6d0;
+            --highlight-dark: #4a9db5;
+            --gold: #ffd700;
+
+            /* Cores de Fundo */
+            --background: #e8f0fa;
+            --background-alt: #d4e6f7;
+            --white: #ffffff;
+            --black: #000000;
+
+            /* Cores de Texto */
+            --text-dark: #333333;
+            --text-medium: #666666;
+            --text-light: #999999;
+
+            /* Sombras */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.2);
+            --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.3);
+
+            /* Border Radius */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 35px;
+
+            /* Transições */
+            --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+
+            /* Z-index */
+            --z-header: 100;
+            --z-sidebar: 50;
+            --z-carrinho: 1000;
+            --z-modal: 2000;
+            --z-notification: 3000;
+        }
+
+        /* ==================== Reset Global ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Instagram Sans', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, var(--background) 0%, var(--background-alt) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ==================== Header ==================== */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            padding: 1.25rem 5%;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(242, 140, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            width: clamp(35px, 5vw, 45px);
+            height: clamp(35px, 5vw, 45px);
+            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+        }
+
+        nav {
+            display: flex;
+            gap: clamp(10px, 2vw, 20px);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: clamp(0.85rem, 1.5vw, 1rem);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link:focus {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            outline: 2px solid transparent;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+        }
+
+        .perfil {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            padding: 0;
+            border-radius: 50%;
+            color: var(--white);
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(110, 165, 111, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            width: 50px;
+            height: 50px;
+        }
+
+        .perfil img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .perfil:hover,
+        .perfil:focus {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(110, 165, 111, 0.5);
+            outline: 2px solid transparent;
+        }
+
+        /* ==================== Container ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-header {
+            background: #fb548a;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF85B3 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .profile-info h1 {
+            font-size: 32px;
+            color: #2C3E50;
+            margin-bottom: 8px;
+        }
+
+        .profile-info p {
+            font-size: 16px;
+            color: #7F8C8D;
+            margin-bottom: 15px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #F39C12;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #95A5A6;
+            margin-top: 2px;
+        }
+
+        .profile-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .section-card {
+            background: #60945e;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-card h2 {
+            font-size: 22px;
+            color: #2C3E50;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #ECF0F1;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-size: 15px;
+            color: #545454;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 15px;
+            color: #2C3E50;
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            background: #F39C12;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .edit-btn:hover {
+            background: #E67E22;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .preferences-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .preference-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+        }
+
+        .preference-label {
+            font-size: 15px;
+            color: #2C3E50;
+            font-weight: 600;
+        }
+
+        .toggle-switch {
+            width: 50px;
+            height: 26px;
+            background: #BDC3C7;
+            border-radius: 13px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active {
+            background: #52A194;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            left: 26px;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #64b6d0;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .order-item:hover {
+            background: #64b6d0;
+            transform: translateX(5px);
+        }
+
+        .order-info {
+            flex: 1;
+        }
+
+        .order-name {
+            font-size: 15px;
+            color: #2C3E50;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .order-date {
+            font-size: 13px;
+            color: #2C3E50;
+        }
+
+        .order-price {
+            font-size: 18px;
+            color: #52A194;
+            font-weight: 700;
+        }
+
+        /* ==================== Responsivo ==================== */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+                border-radius: 0 0 20px 20px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo-text {
+                display: none;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 0.85rem;
+                padding: 8px 12px;
+            }
+
+            .perfil {
+                width: 45px;
+                height: 45px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+            }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 40px;
+            }
+
+            .profile-info h1 {
+                font-size: 24px;
+            }
+
+            .profile-stats {
+                justify-content: center;
+            }
+
+            .profile-sections {
+                grid-template-columns: 1fr;
+            }
+
+            .section-card {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 10px 15px;
+            }
+
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+            nav {
+                gap: 5px;
+            }
+
+            nav a {
+                font-size: 0.75rem;
+                padding: 6px 8px;
+            }
+
+            .nav-icon {
+                display: none;
+            }
+
+            .perfil {
+                width: 40px;
+                height: 40px;
+            }
+
+            .profile-header {
+                padding: 20px 15px;
+            }
+
+            .profile-avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+
+            .profile-info h1 {
+                font-size: 20px;
+            }
+
+            .profile-stats {
+                gap: 15px;
+            }
+
+            .stat-number {
+                font-size: 20px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+            }
+
+            .section-card h2 {
+                font-size: 18px;
+            }
+
+            .info-label,
+            .info-value {
+                font-size: 13px;
+            }
+
+            .preference-label {
+                font-size: 13px;
+            }
+
+            .toggle-switch {
+                width: 45px;
+                height: 24px;
+            }
+
+            .toggle-switch::after {
+                width: 20px;
+                height: 20px;
+            }
+
+            .toggle-switch.active::after {
+                left: 23px;
+            }
+
+            .edit-btn {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .profile-header {
+                padding: 15px;
+            }
+
+            .section-card {
+                padding: 15px;
+            }
+
+            .profile-stats {
+                gap: 10px;
+            }
+
+            .stat-number {
+                font-size: 18px;
+            }
+        }
+    </style>
 </head>
+
 <body>
     <!-- Header -->
-    <header>
-        <div class="logo">
-            <img src="img/Captura de tela 2025-10-06 162710.png" alt="Logo ValidaDelivery" width="50">
+    <header role="banner">
+        <a href="./" class="logo" aria-label="ValidaDelivery - Ir para página inicial">
+            <img src="img/Captura de tela 2025-10-06 162710.png" alt="Logo ValidaDelivery" class="logo-icon">
             <span class="logo-text">ValidaDelivery</span>
-        </div>
-        <nav>
-            <a href="http://127.0.0.1:5500/ValidadeDelivery/teladepedidos.html" class="active">Início</a>
-            <a href="#pontos">Pontos</a>
-            <a href="#passe">Passe</a>
-            <a href="#ecopontos">Ecopontos</a>
+        </a>
+
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="./teladepedidos.html" class="nav-link active" aria-current="page">
+                <i class="" aria-hidden="true"></i>
+                <span>Início</span>
+            </a>
+            <a href="./pontos.html" class="nav-link">
+                <i class="" aria-hidden="true"></i>
+                <span>Pontos</span>
+            </a>
+            <a href="./passse.html" class="nav-link">
+                <i class="" aria-hidden="true"></i>
+                <span>Passe</span>
+            </a>
+            <a href="./ecoponto.html" class="nav-link">
+                <i class="" aria-hidden="true"></i>
+                <span>Ecopontos</span>
+            </a>
         </nav>
-        <button class="perfil-btn">
-            <img src="img/Captura_de_tela_2025-10-22_165502-removebg-preview (1).png" width="50">
-            <span>Perfil</span>
-        </button>
+
+
+
+       <a href="./perfil.html" class="perfil" aria-label="Acessar perfil">
+            <h1>👤</h1>
+        </a>
     </header>
- 
-    <div class="carousel-dots"></div>
 
     <div class="container">
         <div class="profile-header">
             <div class="profile-avatar">LR</div>
             <div class="profile-info">
-                <h1>Luiz Fellipe</h1>
-                <p>luizrosaleol23@gmail.com</p>
+                <h1>Lucas Rodrigues</h1>
+                <p>lucas@gmail.com</p>
                 <div class="profile-stats">
                     <div class="stat-item">
                         <div class="stat-number">47</div>
@@ -56,82 +656,82 @@
             <div class="section-card">
                 <h2>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="#F39C12">
-                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
                     </svg>
                     Informações Pessoais
                 </h2>
                 <div class="info-row">
                     <span class="info-label">Nome Completo</span>
-                    <span class="info-value">Luiz Fellipe</span>
+                    <span class="info-value">Lucas Rodrigues</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">E-mail</span>
-                    <span class="info-value">luizrosaleol23@gmail.com</span>
+                    <span class="info-value">lucas@gmail.com</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">Telefone</span>
-                    <span class="info-value">(34) 98765-4321</span>
+                    <span class="info-value">(34) 99999-9999</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">CPF</span>
-                    <span class="info-value">***.***.***-**</span>
+                    <span class="info-value">123.456.789-00</span>
                 </div>
-                <a href="http://127.0.0.1:5500/editarperfil.html">
-                    <button class="edit-btn" data-action="editar-perfil">Editar Perfil</button>
-                </a>
+                <button class="edit-btn" onclick="window.location.href='editarperfil.html'">Editar Perfil</button>
             </div>
 
             <div class="section-card">
                 <h2>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="#52A194">
-                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        <path
+                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
                     </svg>
                     Endereço de Entrega
                 </h2>
                 <div class="info-row">
                     <span class="info-label">Endereço</span>
-                    <span class="info-value">Rua Namíbia, 84</span>
+                    <span class="info-value">Rua das Flores, 123</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">Bairro</span>
-                    <span class="info-value">Laranjeiras</span>
+                    <span class="info-value">Centro</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">Cidade</span>
-                    <span class="info-value">Uberlandia</span>
+                    <span class="info-value">Uberlândia - MG</span>
                 </div>
                 <div class="info-row">
                     <span class="info-label">CEP</span>
-                    <span class="info-value">38410-290</span>
+                    <span class="info-value">38400-000</span>
                 </div>
-                <a href="http://127.0.0.1:5500/adicionarendereco.html">
-                    <button class="edit-btn" data-action="adicionar-endereco">Adicionar Endereço</button>
-                </a>
+                <button class="edit-btn" onclick="window.location.href='adicionarendereço.html'">Adicionar
+                    Endereço</button>
             </div>
 
             <div class="section-card">
                 <h2>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="#FF6B9D">
-                        <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+                        <path
+                            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94L14.4 2.81c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
                     </svg>
                     Preferências
                 </h2>
                 <div class="preferences-grid">
                     <div class="preference-item">
                         <span class="preference-label">Notificações de Pedidos</span>
-                        <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+                        <div class="toggle-switch active"></div>
                     </div>
                     <div class="preference-item">
                         <span class="preference-label">Promoções por E-mail</span>
-                        <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+                        <div class="toggle-switch active"></div>
                     </div>
                     <div class="preference-item">
                         <span class="preference-label">Dicas de Sustentabilidade</span>
-                        <div class="toggle-switch" onclick="this.classList.toggle('active')"></div>
+                        <div class="toggle-switch"></div>
                     </div>
                     <div class="preference-item">
                         <span class="preference-label">Lembrete de Validade</span>
-                        <div class="toggle-switch active" onclick="this.classList.toggle('active')"></div>
+                        <div class="toggle-switch active"></div>
                     </div>
                 </div>
             </div>
@@ -139,7 +739,8 @@
             <div class="section-card">
                 <h2>
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="#7FB582">
-                        <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-7 3c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3zm6 12H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z"/>
+                        <path
+                            d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-7 3c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3zm6 12H6v-1c0-2 4-3.1 6-3.1s6 1.1 6 3.1v1z" />
                     </svg>
                     Últimos Pedidos
                 </h2>
@@ -166,12 +767,259 @@
                         <div class="order-price">R$ 12,00</div>
                     </div>
                 </div>
-                <a href="http://127.0.0.1:5500/vertodosospedidos.html">
-                    <button class="edit-btn" data-action="ver-pedidos">Ver Todos os Pedidos</button>
-                </a>
+               <button class="edit-btn" onclick="window.location.href='vertodosospedidos.html'">Ver Todos os Pedidos</button>
+
+
             </div>
+            <div class="profile-sections">
+  <div class="section-card">
+    <h2>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#3498DB">
+        <path
+          d="M3 3v18h18v-2H5V3H3zm4 14h2v-4H7v4zm4 0h2v-7h-2v7zm4 0h2v-10h-2v10zm4 0h2v-13h-2v13z" />
+      </svg>
+      Tela de Gráficos
+    </h2>
+
+    <div class="info-row">
+      <span class="info-label">Tipo de Gráfico</span>
+      <span class="info-value">Vendas Mensais</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Período de Análise</span>
+      <span class="info-value">Janeiro - Dezembro 2025</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Atualização Automática</span>
+      <span class="info-value">Ativa</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Última Atualização</span>
+      <span class="info-value">13/11/2025 às 10:30</span>
+    </div>
+
+    <button class="edit-btn" onclick="window.location.href='teladegrafico.html'">Ver Gráficos Detalhados</button>
+  </div>
+</div>
+
         </div>
-    </div> 
-    <script src="perfil.js"></script>
+    </div>
+    
+    
+
+    <script>
+        // ==================== TOGGLE SWITCHES COM SALVAMENTO ====================
+        const toggleSwitches = document.querySelectorAll('.toggle-switch');
+
+        // Carregar preferências salvas
+        toggleSwitches.forEach((toggle, index) => {
+            const preferenceLabel = toggle.parentElement.querySelector('.preference-label').textContent;
+            const savedState = localStorage.getItem(`pref_${index}`);
+
+            if (savedState === 'true') {
+                toggle.classList.add('active');
+            } else if (savedState === 'false') {
+                toggle.classList.remove('active');
+            }
+
+            // Adicionar evento de clique
+            toggle.addEventListener('click', function () {
+                this.classList.toggle('active');
+                const isActive = this.classList.contains('active');
+
+                // Salvar no localStorage
+                localStorage.setItem(`pref_${index}`, isActive);
+
+                // Feedback visual
+                console.log(`${preferenceLabel}: ${isActive ? 'Ativado' : 'Desativado'}`);
+
+                // Opcional: Mostrar notificação
+                showNotification(`${preferenceLabel} ${isActive ? 'ativado' : 'desativado'}!`);
+            });
+        });
+
+        // Função de notificação simples
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #52A194 0%, #468B7F 100%);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 12px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+                z-index: 3000;
+                font-weight: 600;
+                animation: slideIn 0.3s ease;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Adicionar animações CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            
+            @keyframes slideOut {
+                from {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+                to {
+                    transform: translateX(400px);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ==================== SMOOTH SCROLL PARA NAVEGAÇÃO ====================
+        const navLinks = document.querySelectorAll('nav a');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+
+                // Se for uma âncora interna (#)
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+
+                    // Remove active de todos os links
+                    navLinks.forEach(l => l.classList.remove('active'));
+
+                    // Adiciona active ao link clicado
+                    this.classList.add('active');
+
+                    // Scroll suave (se o elemento existir)
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // ==================== ANIMAÇÃO DE ENTRADA ====================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(20px)';
+
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observar cards do perfil
+        const sectionCards = document.querySelectorAll('.section-card');
+        sectionCards.forEach(card => observer.observe(card));
+
+        // ==================== DETALHES DO PEDIDO ====================
+        const orderItems = document.querySelectorAll('.order-item');
+
+        orderItems.forEach(item => {
+            item.style.cursor = 'pointer';
+            item.addEventListener('click', function () {
+                const orderName = this.querySelector('.order-name').textContent;
+                const orderDate = this.querySelector('.order-date').textContent;
+                const orderPrice = this.querySelector('.order-price').textContent;
+
+                // Animação de clique
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'translateX(5px)';
+                }, 100);
+
+                console.log(`Pedido: ${orderName} | Data: ${orderDate} | Valor: ${orderPrice}`);
+            });
+        });
+
+        // ==================== MENSAGEM DE BOAS-VINDAS ====================
+        window.addEventListener('load', () => {
+            console.log('✅ ValidaDelivery - Perfil carregado com sucesso!');
+            console.log('⚙️ Preferências configuráveis:', toggleSwitches.length);
+
+            // Mensagem de boas-vindas
+            setTimeout(() => {
+                showNotification('Bem-vindo ao seu perfil!');
+            }, 500);
+        });
+
+        // ==================== RESPONSIVIDADE MELHORADA ====================
+        // Ajustar notificações em mobile
+        function adjustNotificationPosition() {
+            const notifications = document.querySelectorAll('div[style*="position: fixed"]');
+            if (window.innerWidth <= 600) {
+                notifications.forEach(notif => {
+                    notif.style.right = '10px';
+                    notif.style.left = '10px';
+                    notif.style.width = 'auto';
+                });
+            }
+        }
+
+        window.addEventListener('resize', adjustNotificationPosition);
+
+        // ==================== ACESSIBILIDADE ====================
+        // Permitir ativar toggle com teclado
+        toggleSwitches.forEach(toggle => {
+            toggle.setAttribute('tabindex', '0');
+            toggle.setAttribute('role', 'switch');
+
+            toggle.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+
+            // Atualizar aria-checked
+            const updateAriaChecked = () => {
+                toggle.setAttribute('aria-checked', toggle.classList.contains('active'));
+            };
+
+            updateAriaChecked();
+            toggle.addEventListener('click', updateAriaChecked);
+        });
+    </script>
 </body>
+
 </html>

@@ -3,7 +3,7 @@
 <head>
     <!-- Meta Tags Essenciais -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     
     <!-- SEO -->
@@ -11,7 +11,7 @@
     <meta name="keywords" content="ValidaDelivery, sustentabilidade, alimentos, delivery, economia circular, desperdício zero">
     <meta name="author" content="ValidaDelivery">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#ff5d8f">
+    <meta name="theme-color" content="#ff9f24">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
@@ -33,10 +33,7 @@
     <link rel="preconnect" href="https://fonts.cdnfonts.com">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="mvv.css">
-    
-    <!-- Font Awesome (necessário para ícones e botão voltar ao topo) -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
           integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
           crossorigin="anonymous" 
@@ -46,142 +43,1000 @@
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+    
+    <style>
+        /* ==================== VALIDADELIVERY - CSS COMPLETO ==================== */
+        
+        @import url('https://fonts.cdnfonts.com/css/instagram-sans');
+
+        /* ==================== Variáveis CSS ==================== */
+        :root {
+            /* Cores Principais */
+            --orange-primary: #ff9f24;
+            --orange-dark: #f28c00;
+            --pink: #ff5d8f;
+            --pink-light: #ff7ba8;
+            --green: #6ea56f;
+            --green-dark: #5a8f5b;
+            --green-light: #7fb980;
+            --yellow: #ffb41e;
+            --yellow-light: #ffc34d;
+            
+            /* Backgrounds */
+            --bg-light: #e8f0fa;
+            --bg-wave: #d4e6f7;
+            --white: #ffffff;
+            --black: #333333;
+            --gray: #666666;
+            
+            /* Sombras */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.15);
+            --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.2);
+            
+            /* Transições */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==================== Reset Global ==================== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(255, 159, 36, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Instagram Sans', 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-light);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* ==================== MODAL STYLES ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 30px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 40px 40px 30px;
+            border-radius: 30px 30px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 20% 50%, currentColor 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, currentColor 0%, transparent 50%);
+        }
+
+        .modal-header-pink {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--pink-light) 100%);
+            color: var(--white);
+        }
+
+        .modal-header-green {
+            background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+            color: var(--white);
+        }
+
+        .modal-header-yellow {
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-light) 100%);
+            color: var(--black);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: inherit;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .modal-title {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            font-weight: 800;
+            margin: 0;
+            position: relative;
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .modal-body h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .modal-body p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .modal-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .modal-list li {
+            padding: 12px 0 12px 35px;
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--gray);
+        }
+
+        .modal-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 24px;
+            height: 24px;
+            background: var(--green);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .modal-footer {
+            padding: 0 40px 40px;
+            text-align: center;
+        }
+
+        .modal-cta {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--orange-dark) 100%);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .modal-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* ==================== HEADER COM ONDA ==================== */
+        header {
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--orange-dark) 100%);
+            padding: 30px 30px 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--orange-dark) 100%);
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            z-index: 1;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--black);
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            font-weight: 700;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .logo-icon {
+            width: clamp(45px, 8vw, 60px);
+            height: clamp(45px, 8vw, 60px);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .logo-icon img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--black);
+            font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 8px;
+            transition: var(--transition);
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-link.active {
+            background: rgba(255, 255, 255, 0.2);
+            text-decoration: underline;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn-entrar {
+            background: var(--green);
+            color: var(--white);
+            padding: 10px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn-entrar:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        main {
+            padding: 100px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* ==================== HERO BANNER ==================== */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--orange-primary) 100%);
+            padding: clamp(40px, 8vw, 60px) clamp(30px, 6vw, 80px);
+            border-radius: clamp(30px, 8vw, 50px);
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(255, 93, 143, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* ==================== CARDS SECTION ==================== */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-pink {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--pink-light) 100%);
+        }
+
+        .card-green {
+            background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+        }
+
+        .card-orange {
+            background: linear-gradient(135deg, var(--orange-primary) 0%, var(--yellow) 100%);
+        }
+
+        .card-yellow {
+            background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow-light) 100%);
+        }
+
+        .card-icon-wrapper {
+            width: clamp(100px, 25vw, 120px);
+            height: clamp(100px, 25vw, 120px);
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon-wrapper {
+            transform: scale(1.05);
+        }
+
+        .card-icon-wrapper img {
+            width: 85%;
+            height: 85%;
+            object-fit: contain;
+        }
+
+        .card h2 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 700;
+            color: var(--black);
+            text-align: center;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==================== SIDEBAR CARDS ==================== */
+        .sidebar-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+            min-height: 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .sidebar-card h3 {
+            font-size: clamp(2.2rem, 6vw, 3rem);
+            font-weight: 700;
+            color: var(--black);
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==================== BACK TO TOP ==================== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--orange-primary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 93, 143, 0.4);
+            transition: var(--transition);
+            z-index: 1000;
+            border: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.8);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 93, 143, 0.6);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .modal-header,
+            .modal-body,
+            .modal-footer {
+                padding: 30px 25px;
+            }
+
+            .modal-icon {
+                font-size: 50px;
+            }
+
+            .modal-body h3 {
+                font-size: 1.2rem;
+            }
+
+            .modal-body p {
+                font-size: 1rem;
+            }
+        }
+
+        /* ==================== ACESSIBILIDADE ==================== */
+        *:focus-visible {
+            outline: 3px solid var(--pink);
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
 <body>
-    
-    <!-- Header (Opcional - Para ativar, adicione classe "show-header" no body) -->
-     <header>
-    <div class="logo">
-      <div class="logo-icon"><img src="img/Captura de tela 2025-10-06 162710.png" alt="Logo ValidaDelivery"></div>
-      <span class="logo-text">ValidaDelivery</span>
-    </div>
-    <nav>
-    <a href="#" class="nav-link active">
-        <i class="fas fa-home"></i>
-        <span>Início</span>
-    </a>
-    <a href="#" class="nav-link">
-        <i class="fas fa-map-marker-alt"></i>
-        <span>Pontos</span>
-    </a>
-    <a href="#" class="nav-link">
-        <i class="fas fa-ticket-alt"></i>
-        <span>Passe</span>
-    </a>
-    <a href="#" class="nav-link">
-        <i class="fas fa-recycle"></i>
-        <span>Ecopontos</span>
-    </a>
-</nav>
-
-<!-- Botão perfil -->
-<a href="#" class="perfil">
-    <i class="fas fa-user"></i>
-    <span>Perfil</span>
-</a>
-  </header>
-
-    
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo" aria-label="ValidaDelivery - Página inicial">
+                <div class="logo-icon">
+                    <img src="img/Captura de tela 2025-10-06 162710.png" alt="Logo ValidaDelivery">
+                </div>
+                <span>ValidaDelivery</span>
+            </a>
+            
+            <nav aria-label="Navegação principal">
+                <a href="" class="" aria-current="page"></a>
+                <a href="" class=""></a>
+                <a href="" class=""></a>
+                <a href="" class=""></a>
+            </nav>
+            
+            <a href="teladepedidos.html" class="btn-entrar" aria-label="Entrar na plataforma">Entrar</a>
+        </div>
+    </header>
 
     <!-- Main Content -->
-    <main id="main" role="main">
-        <section class="hero" aria-labelledby="hero-title">
-            <!-- Banner Principal -->
-            <h1 id="hero-title" class="hero-title">
-                Seja bem vindo(a) ao<br>
-                <strong>validadelivery</strong>
-            </h1>
-
-            <!-- Grid de Cards -->
-            <div class="cards-grid" role="list" aria-label="Cards de navegação e informações">
-                
-                <!-- Card 1: Sacola Rosa -->
-                <article class="card" 
-                         role="button" 
-                         tabindex="0" 
-                         aria-label="Acessar informações sobre pedidos e sacolas"
-                         data-card-type="sacola"
-                         data-card-name="Pedidos">
-                    <div class="card-icon" aria-hidden="true">
-                        <img src="img/Captura de tela 2025-10-30 144824.png" 
-                             alt="Sacola ValidaDelivery com logo" 
-                             width="120" 
-                             height="120"
-                             loading="lazy">
-                    </div>
-                </article>
-
-                <!-- Card 2: Termos & Condições Verde -->
-                <article class="card" 
-                         role="button" 
-                         tabindex="0" 
-                         aria-label="Ler termos e condições de uso"
-                         data-card-type="termos"
-                         data-card-name="Termos e Condições">
-                    <div class="card-content">
-                        Termos<br>&<br>Condições
-                    </div>
-                </article>
-
-                <!-- Card 3: Logo Pera Laranja -->
-                <article class="card" 
-                         role="button" 
-                         tabindex="0" 
-                         aria-label="Sobre ValidaDelivery"
-                         data-card-type="logo"
-                         data-card-name="Sobre">
-                    <div class="card-icon" aria-hidden="true">
-                        <img src="img/Captura de tela 2025-10-06 162710.png" 
-                             alt="Logo ValidaDelivery em formato de pera" 
-                             width="120" 
-                             height="120"
-                             loading="lazy">
-                    </div>
-                </article>
-
-                <!-- Sidebar: Missão, Visão, Valores -->
-                <div class="sidebar-cards" role="list" aria-label="Missão, Visão e Valores da empresa">
-                    
-                    <!-- Card Missão -->
-                    <article class="card" 
-                             role="button" 
-                             tabindex="0" 
-                             aria-label="Conhecer nossa missão"
-                             data-card-type="missao"
-                             data-card-name="Missão">
-                        <h2 class="card-title">Missão</h2>
-                    </article>
-
-                    <!-- Card Visão -->
-                    <article class="card" 
-                             role="button" 
-                             tabindex="0" 
-                             aria-label="Conhecer nossa visão"
-                             data-card-type="visao"
-                             data-card-name="Visão">
-                        <h2 class="card-title">Visão</h2>
-                    </article>
-
-                    <!-- Card Valores -->
-                    <article class="card" 
-                             role="button" 
-                             tabindex="0" 
-                             aria-label="Conhecer nossos valores"
-                             data-card-type="valores"
-                             data-card-name="Valores">
-                        <h2 class="card-title">Valores</h2>
-                    </article>
-                    
-                </div>
-            </div>
+    <main role="main">
+        <!-- Hero Banner -->
+        <section class="hero-banner" aria-labelledby="hero-title">
+            <img src="img/Captura_de_tela_2025-11-11_234745-removebg-preview.png" width="300" alt="ValidaDelivery Banner">
         </section>
+
+        <!-- Cards Principais -->
+        <div class="cards-container" role="list" aria-label="Cards de navegação">
+            <!-- Card 1: Sacola -->
+            <article class="card card-pink" 
+                     role="button" 
+                     tabindex="0"
+                     data-card="sacola"
+                     aria-label="Acessar informações sobre pedidos e sacolas">
+                <div class="card-icon-wrapper" aria-hidden="true">
+                    <img src="img/Captura de tela 2025-10-30 144824.png" 
+                         alt="Sacola ValidaDelivery" 
+                         loading="lazy">
+                </div>
+            </article>
+
+            <!-- Card 2: Termos & Condições -->
+            <article class="card card-green" 
+                     role="button" 
+                     tabindex="0"
+                     data-card="termos"
+                     aria-label="Ler termos e condições de uso">
+                <h2>Termos<br>&<br>Condições</h2>
+            </article>
+
+            <!-- Card 3: Logo / Sobre Nós -->
+            <article class="card card-orange" 
+                     role="button" 
+                     tabindex="0"
+                     data-modal="sobre"
+                     aria-label="Sobre ValidaDelivery">
+                <div class="card-icon-wrapper" aria-hidden="true">
+                    <img src="img/Captura de tela 2025-10-06 162710.png" 
+                         alt="Logo ValidaDelivery" 
+                         loading="lazy">
+                </div>
+            </article>
+        </div>
+
+        <!-- Cards Sidebar: Missão, Visão, Valores -->
+         
+        <div class="sidebar-cards" role="list" aria-label="Missão, Visão e Valores da empresa">
+            <!-- Card Missão -->
+            <article class="sidebar-card card-pink" 
+                     role="button" 
+                     tabindex="0"
+                     data-modal="missao"
+                     aria-label="Conhecer nossa missão">
+                <h3>Missão</h3>
+            </article>
+
+            <!-- Card Visão -->
+            <article class="sidebar-card card-green" 
+                     role="button" 
+                     tabindex="0"
+                     data-modal="visao"
+                     aria-label="Conhecer nossa visão">
+                <h3>Visão</h3>
+            </article>
+
+            <!-- Card Valores -->
+            <article class="sidebar-card card-yellow" 
+                     role="button" 
+                     tabindex="0"
+                     data-modal="valores"
+                     aria-label="Conhecer nossos valores">
+                <h3>Valores</h3>
+            </article>
+        </div>
     </main>
 
+    <!-- Modal Missão -->
+    <div id="modal-missao" class="modal-overlay" role="dialog" aria-labelledby="modal-missao-title" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header modal-header-pink">
+                <button class="modal-close" aria-label="Fechar modal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h2 class="modal-title" id="modal-missao-title">Nossa Missão</h2>
+            </div>
+            <div class="modal-body">
+                <h3>Reduzir o Desperdício e Promover Consciência</h3>
+                <p>
+                    <strong>Reduzir o desperdício de alimentos e incentivar hábitos de consumo conscientes</strong>, 
+                    conectando empresas que possuem produtos próximos ao vencimento a clientes que 
+                    valorizam economia e sustentabilidade.
+                </p>
+                <p>
+                    Ao mesmo tempo, estimular a reciclagem por meio de um sistema de pontos integrado 
+                    a Ecopontos parceiros, criando um ciclo em que cada compra e cada material reciclado 
+                    gera impacto positivo para o planeta e para a comunidade.
+                </p>
+                <h3>Como Fazemos Isso:</h3>
+                <ul class="modal-list">
+                    <li>Conectamos empresas com produtos próximos ao vencimento a clientes conscientes</li>
+                    <li>Oferecemos produtos de qualidade com desconto de verdade</li>
+                    <li>Implementamos sistema de pontos integrado a Ecopontos parceiros</li>
+                    <li>Transformamos cada compra em ação sustentável</li>
+                    <li>Incentivamos a reciclagem através de recompensas</li>
+                    <li>Criamos um ciclo de impacto positivo para o planeta</li>
+                </ul>
+                <p>
+                    <strong>ValidaDelivery</strong> – validade apertada, entrega acelerada. 
+                    Cada compra é um passo para menos desperdício e mais consciência! 🌱
+                </p>
+            </div>
+            <div class="modal-footer">
+                <a href="index.html" class="modal-cta">Faça Parte Dessa Missão</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Visão -->
+    <div id="modal-visao" class="modal-overlay" role="dialog" aria-labelledby="modal-visao-title" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header modal-header-green">
+                <button class="modal-close" aria-label="Fechar modal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h2 class="modal-title" id="modal-visao-title">Nossa Visão</h2>
+            </div>
+            <div class="modal-body">
+                <h3>Referência Nacional em Sustentabilidade</h3>
+                <p>
+                    <strong>Ser referência nacional em soluções que eliminem o desperdício de alimentos 
+                    e promovam a economia circular</strong>, tornando-se a principal plataforma que une 
+                    empresas, consumidores e pontos de reciclagem em um movimento coletivo por um 
+                    planeta mais sustentável e consciente.
+                </p>
+                <h3>Nossos Objetivos de Futuro:</h3>
+                <ul class="modal-list">
+                    <li>Ser a principal plataforma de combate ao desperdício de alimentos no Brasil</li>
+                    <li>Unir empresas, consumidores e pontos de reciclagem em um movimento único</li>
+                    <li>Eliminar completamente o desperdício de alimentos em nossa rede</li>
+                    <li>Promover a economia circular como padrão de mercado</li>
+                    <li>Criar uma comunidade nacional engajada em sustentabilidade</li>
+                    <li>Transformar a forma como o Brasil consome e recicla</li>
+                </ul>
+                <p>
+                    Queremos viver em um mundo onde comida boa não vai pro lixo, onde reciclar 
+                    é fácil e recompensador, e onde cada pessoa faz parte da solução. 
+                    <strong>Esse é o futuro que construímos juntos!</strong> 🌍
+                </p>
+            </div>
+            <div class="modal-footer">
+                <a href="index.html" class="modal-cta">Junte-se ao Movimento</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Valores -->
+    <div id="modal-valores" class="modal-overlay" role="dialog" aria-labelledby="modal-valores-title" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header modal-header-yellow">
+                <button class="modal-close" aria-label="Fechar modal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h2 class="modal-title" id="modal-valores-title">Nossos Valores</h2>
+            </div>
+            <div class="modal-body">
+                <h3>Os Pilares que nos Guiam</h3>
+                <p>
+                    Nossos valores são a base de tudo o que fazemos na ValidaDelivery. 
+                    Eles guiam nossas decisões, moldam nossa cultura e definem quem somos:
+                </p>
+                <ul class="modal-list">
+                    <li><strong>Minimizar o Desperdício:</strong> Nossa razão de existir e compromisso diário</li>
+                    <li><strong>Sustentabilidade:</strong> Comprometimento real com o meio ambiente em cada ação</li>
+                    <li><strong>Ética:</strong> Integridade e princípios em todas as nossas relações</li>
+                    <li><strong>Foco no Cliente:</strong> Sua satisfação e experiência são nossa prioridade</li>
+                    <li><strong>Qualidade:</strong> Produtos e serviços que você pode confiar sempre</li>
+                    <li><strong>Responsabilidade Social:</strong> Impacto positivo na comunidade e sociedade</li>
+                    <li><strong>Inclusão:</strong> Todos são bem-vindos em nosso movimento sustentável</li>
+                    <li><strong>Transparência:</strong> Honestidade e clareza em tudo que fazemos</li>
+                    <li><strong>Honestidade:</strong> Verdade e sinceridade em cada interação</li>
+                    <li><strong>Comprometimento:</strong> Dedicação total aos nossos objetivos e promessas</li>
+                    <li><strong>Pontualidade:</strong> Respeito ao seu tempo com entregas no prazo</li>
+                </ul>
+                <p>
+                    Estes valores não são apenas palavras - eles são vividos diariamente por 
+                    toda nossa equipe e refletidos em cada interação. Na ValidaDelivery, 
+                    comida boa não merece ir pro lixo, e cada ação conta! 💚
+                </p>
+            </div>
+            <div class="modal-footer">
+                <a href="index.html" class="modal-cta">Baixe o App</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sobre Nós -->
+    <div id="modal-sobre" class="modal-overlay" role="dialog" aria-labelledby="modal-sobre-title" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header modal-header-yellow">
+                <button class="modal-close" aria-label="Fechar modal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="modal-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h2 class="modal-title" id="modal-sobre-title">Sobre Nós</h2>
+            </div>
+            <div class="modal-body">
+                <h3>Quem Somos</h3>
+                <p>
+                    Na <strong>ValidaDelivery</strong>, a gente acredita que <strong>comida boa não merece 
+                    ir pro lixo</strong> só porque está chegando a data de validade. Por isso, criamos um 
+                    jeito simples de conectar empresas com produtos quase vencendo a pessoas que adoram 
+                    economizar – tudo com qualidade garantida e desconto de verdade.
+                </p>
+                <h3>Nosso Diferencial</h3>
+                <p>
+                    Mas não paramos por aí. Também queremos um planeta mais limpo e cheio de vida. 
+                    Nosso app tem um <strong>programa de pontos</strong> que se liga a Ecopontos parceiros: 
+                    você leva seus recicláveis, acumula pontos e troca por vantagens e ofertas. 
+                    É bom pro bolso e pro meio ambiente.
+                </p>
+                <h3>Como Funciona:</h3>
+                <ul class="modal-list">
+                    <li>Empresas cadastram produtos próximos ao vencimento com desconto</li>
+                    <li>Você compra produtos de qualidade por preços menores</li>
+                    <li>Leva seus recicláveis aos Ecopontos parceiros</li>
+                    <li>Acumula pontos a cada reciclagem</li>
+                    <li>Troca pontos por vantagens e ofertas exclusivas</li>
+                    <li>Contribui para um planeta mais sustentável</li>
+                </ul>
+                <p>
+                    Aqui, <strong>cada compra é um passo para menos desperdício e mais consciência.</strong>
+                </p>
+                <p style="text-align: center; font-size: 1.3rem; font-weight: 700; margin-top: 30px; color: var(--orange-primary);">
+                    ValidaDelivery – validade apertada, entrega acelerada. 🚀
+                </p>
+            </div>
+            <div class="modal-footer">
+                <a href="index.html" class="modal-cta">Comece Agora</a>
+            </div>
+        </div>
+    </div>
+
     <!-- Botão Voltar ao Topo -->
-    <!-- Será criado automaticamente pelo JavaScript -->
+    <button class="back-to-top" aria-label="Voltar ao topo da página">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
-    <!-- JavaScript Principal -->
-    <script src="mvv.js"></script>
+    <!-- JavaScript -->
+    <script>
+        // ==================== MODAL MANAGER ====================
+        const ModalManager = {
+            modals: {},
+            
+            init() {
+                // Encontra todos os modais
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    this.modals[modal.id] = modal;
+                    this.setupModal(modal);
+                });
 
+                // Configura cards que abrem modais
+                document.querySelectorAll('[data-modal]').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const modalId = 'modal-' + card.dataset.modal;
+                        this.open(modalId);
+                    });
+
+                    // Suporte para teclado
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            const modalId = 'modal-' + card.dataset.modal;
+                            this.open(modalId);
+                        }
+                    });
+                });
+
+                console.log('✅ Modais configurados:', Object.keys(this.modals));
+            },
+
+            setupModal(modal) {
+                // Botão fechar
+                const closeBtn = modal.querySelector('.modal-close');
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => this.close(modal.id));
+                }
+
+                // Clique fora do modal
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        this.close(modal.id);
+                    }
+                });
+
+                // Tecla ESC
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) {
+                        this.close(modal.id);
+                    }
+                });
+            },
+
+            open(modalId) {
+                const modal = this.modals[modalId];
+                if (!modal) {
+                    console.warn('Modal não encontrado:', modalId);
+                    return;
+                }
+
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // Foca no botão de fechar
+                const closeBtn = modal.querySelector('.modal-close');
+                if (closeBtn) {
+                    setTimeout(() => closeBtn.focus(), 100);
+                }
+
+                console.log('📖 Modal aberto:', modalId);
+            },
+
+            close(modalId) {
+                const modal = this.modals[modalId];
+                if (!modal) return;
+
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+
+                console.log('❌ Modal fechado:', modalId);
+            }
+        };
+
+        // ==================== BACK TO TOP ====================
+        const BackToTop = {
+            button: null,
+
+            init() {
+                this.button = document.querySelector('.back-to-top');
+                if (!this.button) return;
+
+                this.button.addEventListener('click', () => {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                window.addEventListener('scroll', () => this.handleScroll(), { passive: true });
+            },
+
+            handleScroll() {
+                if (window.pageYOffset > 300) {
+                    this.button.classList.add('visible');
+                } else {
+                    this.button.classList.remove('visible');
+                }
+            }
+        };
+
+        // ==================== CARDS SIMPLES ====================
+        const SimpleCards = {
+            init() {
+                document.querySelectorAll('[data-card]').forEach(card => {
+                    card.addEventListener('click', () => {
+                        console.log('🎴 Card clicado:', card.dataset.card);
+                    });
+                });
+            }
+        };
+
+        // ==================== INICIALIZAÇÃO ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('%c🍐 ValidaDelivery', 'background: #ff9f24; color: white; padding: 10px 20px; border-radius: 5px; font-size: 16px; font-weight: bold;');
+            
+            ModalManager.init();
+            BackToTop.init();
+            SimpleCards.init();
+            
+            console.log('✅ Sistema carregado!');
+        });
+    </script>
 </body>
 </html>

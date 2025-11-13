@@ -56,7 +56,7 @@
 
   <!-- Preload recursos críticos -->
   <link rel="preload" href="https://fonts.cdnfonts.com/css/instagram-sans" as="style">
-  <link rel="preload" href="passe.css" as="style">
+  <link rel="preload" href="passe-melhorado.css" as="style">
 </head>
 
 <body>
@@ -67,31 +67,32 @@
   <!-- ==================== 📱 HEADER RESPONSIVO ==================== -->
   <header role="banner" aria-label="Cabeçalho principal">
     <a href="./" class="logo" aria-label="ValidaDelivery - Ir para página inicial">
-      <img src="img/Captura de tela 2025-10-06 162710.png" alt="Logo ValidaDelivery" class="logo-icon" width="50">
+      <img src="img/Captura de tela 2025-10-06 162710.png" alt="Logo ValidaDelivery" class="logo-icon" width="45"
+        height="45" loading="eager">
       <span class="logo-text">ValidaDelivery</span>
     </a>
 
     <nav role="navigation" aria-label="Navegação principal">
-      <a href="./teladepedidos.html" class="nav-link" aria-label="Ir para início">
-        <i class="fas fa-home" aria-hidden="true"></i>
+      <a href="teladepedidos.html" class="nav-link" aria-label="Ir para início">
+        <i  aria-hidden="true"></i>
         <span>Início</span>
       </a>
-      <a href="./pontos.html" class="nav-link" aria-label="Ir para pontos">
-        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+      <a href="pontos.html" class="nav-link" aria-label="Ir para pontos">
+        <i  aria-hidden="true"></i>
         <span>Pontos</span>
       </a>
-      <a href="./passe.html" class="nav-link active" aria-current="page" aria-label="Página atual: Passe">
-        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+      <a href="passse.html" class="nav-link active" aria-current="page" aria-label="Página atual: Passe">
+        <i aria-hidden="true"></i>
         <span>Passe</span>
       </a>
-      <a href="./ecoponto.html" class="nav-link" aria-label="Ir para ecopontos">
-        <i class="fas fa-recycle" aria-hidden="true"></i>
+      <a href="ecoponto.html" class="nav-link" aria-label="Ir para ecopontos">
+        <i aria-hidden="true"></i>
         <span>Ecopontos</span>
       </a>
     </nav>
 
-    <a href="./perfil.html" class="perfil" aria-label="Acessar perfil do usuário">
-      <img src="img/Captura_de_tela_2025-10-22_165502-removebg-preview (1).png" width="50">
+    <a href="perfil.html" class="perfil" aria-label="Acessar perfil do usuário">
+      <i class="fas fa-user" aria-hidden="true"></i>
       <span>Perfil</span>
     </a>
   </header>
@@ -107,10 +108,8 @@
     <!-- Cards Container -->
     <section class="cards-container" aria-label="Planos disponíveis">
 
-      <!-- ==================== 💚 CARD STARTER (VERDE) ==================== -->
+      <!-- ==================== 💳 CARD STARTER ==================== -->
       <article class="card starter" itemscope itemtype="https://schema.org/Product">
-        <div class="card-badge starter-badge">Grátis</div>
-
         <div class="plan-icon" aria-hidden="true">
           <i class="fas fa-rocket"></i>
         </div>
@@ -128,18 +127,23 @@
 
         <ul class="check-list" aria-label="Recursos do plano Starter">
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Entregas ilimitadas</span>
           </li>
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Rastreamento básico</span>
           </li>
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Suporte por email</span>
           </li>
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Acúmulo de pontos</span>
           </li>
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Acesso a ecopontos</span>
           </li>
         </ul>
@@ -150,10 +154,8 @@
         </button>
       </article>
 
-      <!-- ==================== 💗 CARD PRO (ROSA) ==================== -->
+      <!-- ==================== 👑 CARD PRO ==================== -->
       <article class="card pro" itemscope itemtype="https://schema.org/Product">
-        <div class="card-badge pro-badge"></div>
-
         <div class="plan-icon" aria-hidden="true">
           <i class="fas fa-crown"></i>
         </div>
@@ -171,18 +173,23 @@
 
         <ul class="check-list" aria-label="Recursos do plano Pro">
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Tudo do Starter +</span>
           </li>
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Frete grátis ilimitado</span>
           </li>
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Prioridade na entrega</span>
           </li>
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Suporte prioritário 24/7</span>
           </li>
           <li class="check-list-item">
+            <i class="fas fa-check" aria-hidden="true"></i>
             <span>Pontos em dobro</span>
           </li>
         </ul>
@@ -296,7 +303,34 @@
 
   <!-- Schema.org structured data -->
   <script type="application/ld+json">
-
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Passes Premium - ValidaDelivery",
+    "description": "Escolha seu passe premium no ValidaDelivery e desbloqueie benefícios exclusivos",
+    "url": "https://validadelivery.com/passe",
+    "provider": {
+      "@type": "Organization",
+      "name": "ValidaDelivery",
+      "url": "https://validadelivery.com"
+    },
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Plano Starter",
+        "price": "0",
+        "priceCurrency": "BRL",
+        "description": "Plano gratuito com entregas ilimitadas"
+      },
+      {
+        "@type": "Offer",
+        "name": "Plano Pro",
+        "price": "29",
+        "priceCurrency": "BRL",
+        "description": "Plano premium com frete grátis ilimitado e suporte prioritário"
+      }
+    ]
+  }
   </script>
 
 </body>

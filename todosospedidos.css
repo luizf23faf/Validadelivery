@@ -11,7 +11,6 @@ body {
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
-    font-size: 18px;
 }
 
 body::before {
@@ -49,9 +48,9 @@ header {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    color: #000;
+    color: #4A5568;
     text-decoration: none;
     transition: all 0.3s;
 }
@@ -61,9 +60,8 @@ header {
 }
 
 .logo-text {
-    color: #000;
+    color: #4A5568;
     font-weight: 700;
-    font-size: 1.8rem;
 }
 
 nav {
@@ -73,9 +71,9 @@ nav {
 }
 
 nav a {
-    color: #000;
+    color: #333333;
     text-decoration: none;
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     font-weight: 500;
     padding: 8px 16px;
     position: relative;
@@ -90,7 +88,7 @@ nav a::before {
     transform: translateX(-50%);
     width: 0;
     height: 3px;
-    background: #000;
+    background: #4A5568;
     transition: all 0.3s;
     border-radius: 2px;
 }
@@ -112,7 +110,7 @@ nav a.active::before {
     align-items: center;
     gap: 10px;
     border: none;
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
@@ -144,16 +142,15 @@ nav a.active::before {
     top: 0;
     background: white;
     border: 2px solid #ECF0F1;
-    padding: 12px 24px;
+    padding: 10px 20px;
     border-radius: 25px;
-    color: #000;
+    color: #2C3E50;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s;
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 1.1rem;
 }
 
 .back-btn:hover {
@@ -164,19 +161,19 @@ nav a.active::before {
 }
 
 .page-header h1 {
-    font-size: 42px;
-    color: #000;
+    font-size: 36px;
+    color: #2C3E50;
     margin-bottom: 10px;
 }
 
 .subtitle {
-    font-size: 19px;
-    color: #000;
+    font-size: 16px;
+    color: #7F8C8D;
 }
 
 /* ==================== Filters ==================== */
 .filters-section {
-    background: #1a1a1a;
+    background: white;
     border-radius: 20px;
     padding: 25px;
     margin-bottom: 30px;
@@ -194,18 +191,18 @@ nav a.active::before {
 }
 
 .filter-group label {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 600;
-    color: #fff;
+    color: #2C3E50;
 }
 
 .filter-select {
-    padding: 12px 22px;
+    padding: 10px 20px;
     border: 2px solid #ECF0F1;
     border-radius: 15px;
-    font-size: 17px;
-    color: #fff;
-    background: #2a2a2a;
+    font-size: 15px;
+    color: #2C3E50;
+    background: white;
     cursor: pointer;
     transition: all 0.3s;
     font-weight: 500;
@@ -227,8 +224,8 @@ nav a.active::before {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: #2a2a2a;
-    padding: 12px 22px;
+    background: #F8F9FA;
+    padding: 10px 20px;
     border-radius: 15px;
     border: 2px solid transparent;
     transition: all 0.3s;
@@ -236,7 +233,7 @@ nav a.active::before {
 
 .search-box:focus-within {
     border-color: #F39C12;
-    background: #333;
+    background: white;
 }
 
 .search-box svg {
@@ -247,16 +244,12 @@ nav a.active::before {
     flex: 1;
     border: none;
     background: transparent;
-    font-size: 17px;
-    color: #fff;
+    font-size: 15px;
+    color: #2C3E50;
 }
 
 .search-box input:focus {
     outline: none;
-}
-
-.search-box input::placeholder {
-    color: #95A5A6;
 }
 
 /* ==================== Stats Cards ==================== */
@@ -268,7 +261,7 @@ nav a.active::before {
 }
 
 .stat-card {
-    background: #ff558c;
+    background: white;
     border-radius: 20px;
     padding: 25px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.08);
@@ -298,15 +291,15 @@ nav a.active::before {
 }
 
 .stat-number {
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 700;
-    color: #fff;
+    color: #2C3E50;
     margin-bottom: 5px;
 }
 
 .stat-label {
-    font-size: 16px;
-    color: #fff;
+    font-size: 14px;
+    color: #7F8C8D;
 }
 
 /* ==================== Orders Container ==================== */
@@ -317,7 +310,7 @@ nav a.active::before {
 }
 
 .order-card {
-    background: #ff558c;
+    background: #fb548a;
     border-radius: 20px;
     padding: 25px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.08);
@@ -335,7 +328,7 @@ nav a.active::before {
     align-items: center;
     margin-bottom: 20px;
     padding-bottom: 15px;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 2px solid #F8F9FA;
 }
 
 .order-number {
@@ -345,27 +338,27 @@ nav a.active::before {
 }
 
 .order-id {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 700;
-    color: #fff;
+    color: #2C3E50;
 }
 
 .order-date {
-    font-size: 15px;
-    color: #fff;
+    font-size: 13px;
+    color: #95A5A6;
 }
 
 .status-badge {
-    padding: 10px 24px;
+    padding: 8px 20px;
     border-radius: 20px;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 700;
     text-transform: uppercase;
 }
 
 .status-badge.entregue {
     background: #D4EDDA;
-    color: #155724; 
+    color: #155724;
 }
 
 .status-badge.em-andamento {
@@ -392,7 +385,7 @@ nav a.active::before {
 .restaurant-logo {
     width: 60px;
     height: 60px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
+    background: linear-gradient(135deg, #F8F9FA 0%, #ECF0F1 100%);
     border-radius: 15px;
     display: flex;
     align-items: center;
@@ -401,18 +394,18 @@ nav a.active::before {
 }
 
 .restaurant-details h3 {
-    font-size: 21px;
-    color: #fff;
+    font-size: 18px;
+    color: #2C3E50;
     margin-bottom: 5px;
 }
 
 .restaurant-details p {
-    font-size: 16px;
-    color: #fff;
+    font-size: 14px;
+    color: #95A5A6;
 }
 
 .order-items {
-    background: rgba(255, 255, 255, 0.2);
+    background: #F8F9FA;
     border-radius: 15px;
     padding: 15px;
     margin-bottom: 15px;
@@ -426,26 +419,26 @@ nav a.active::before {
 }
 
 .item:not(:last-child) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid #ECF0F1;
 }
 
 .item-qty {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 700;
-    color: #fff;
+    color: #F39C12;
     min-width: 30px;
 }
 
 .item-name {
     flex: 1;
-    font-size: 17px;
-    color: #fff;
+    font-size: 15px;
+    color: #2C3E50;
 }
 
 .item-price {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 700;
-    color: #fff;
+    color: #2C3E50;
 }
 
 .order-footer {
@@ -453,15 +446,15 @@ nav a.active::before {
     justify-content: space-between;
     align-items: center;
     padding-top: 15px;
-    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #F8F9FA;
 }
 
 .eco-info {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 16px;
-    color: #fff;
+    font-size: 14px;
+    color: #52A194;
     font-weight: 600;
 }
 
@@ -469,13 +462,13 @@ nav a.active::before {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 18px;
-    color: #fff;
+    font-size: 16px;
+    color: #7F8C8D;
 }
 
 .order-total strong {
-    font-size: 28px;
-    color: #fff;
+    font-size: 24px;
+    color: #2C3E50;
     font-weight: 700;
 }
 
@@ -484,14 +477,14 @@ nav a.active::before {
     gap: 15px;
     margin-top: 20px;
     padding-top: 20px;
-    border-top: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid #F8F9FA;
 }
 
 .action-btn {
     flex: 1;
-    padding: 14px 28px;
+    padding: 12px 25px;
     border-radius: 15px;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s;
@@ -499,29 +492,29 @@ nav a.active::before {
 }
 
 .action-btn.primary {
-    background: #000;
-    color: #fff;
+    background: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+    color: white;
 }
 
 .action-btn.primary:hover {
-    background: #333;
+    background: linear-gradient(135deg, #E67E22 0%, #D35400 100%);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
 }
 
 .action-btn.secondary {
-    background: #000;
-    color: #fff;
-    border: 2px solid #000;
+    background: white;
+    color: #2C3E50;
+    border: 2px solid #ECF0F1;
 }
 
 .action-btn.secondary:hover {
-    background: #333;
-    border-color: #333;
+    background: #F8F9FA;
+    border-color: #BDC3C7;
 }
 
 .action-btn.danger {
-    background: #64b6d0;
+    background: #E74C3C;
     color: white;
 }
 
@@ -535,7 +528,7 @@ nav a.active::before {
 .no-orders {
     text-align: center;
     padding: 80px 20px;
-    background: #ff558c;
+    background: white;
     border-radius: 20px;
     box-shadow: 0 5px 20px rgba(0,0,0,0.08);
 }
@@ -546,14 +539,14 @@ nav a.active::before {
 }
 
 .no-orders h2 {
-    font-size: 32px;
-    color: #fff;
+    font-size: 28px;
+    color: #2C3E50;
     margin-bottom: 10px;
 }
 
 .no-orders p {
-    font-size: 19px;
-    color: #fff;
+    font-size: 16px;
+    color: #95A5A6;
     margin-bottom: 30px;
 }
 
@@ -564,196 +557,32 @@ nav a.active::before {
 }
 
 /* ==================== Responsivo ==================== */
-
-/* Tablet */
 @media (max-width: 1024px) {
     .stats-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .container {
-        padding: 0 30px;
-    }
-
-    header {
-        padding: 15px 30px;
+        grid-template-columns: 1fr;
     }
 }
 
-/* Tablet pequeno / Mobile grande */
 @media (max-width: 768px) {
-    body {
-        font-size: 16px;
-    }
-
     header {
         flex-direction: column;
-        gap: 15px;
-        padding: 12px 20px;
-        border-radius: 0 0 15px 15px;
-    }
-
-    .logo {
-        font-size: 1.6rem;
-    }
-
-    .logo-text {
-        font-size: 1.6rem;
+        gap: 20px;
+        padding: 15px 20px;
+        border-radius: 0 0 20px 20px;
     }
 
     nav {
         order: 3;
         width: 100%;
-        justify-content: space-around;
-        gap: 8px;
+        justify-content: center;
+        gap: 10px;
         padding-top: 10px;
         border-top: 2px solid rgba(255, 255, 255, 0.2);
-        flex-wrap: wrap;
-    }
-
-    nav a {
-        font-size: 0.95rem;
-        padding: 6px 12px;
-    }
-
-    .perfil-btn {
-        padding: 10px 20px;
-        font-size: 1rem;
-    }
-
-    .container {
-        padding: 0 20px;
-        margin: 30px auto;
-    }
-
-    .page-header {
-        margin-bottom: 30px;
-    }
-
-    .page-header h1 {
-        font-size: 34px;
-        margin-top: 60px;
-    }
-
-    .subtitle {
-        font-size: 17px;
-    }
-
-    .back-btn {
-        position: static;
-        margin-bottom: 20px;
-        width: fit-content;
-        font-size: 1rem;
-        padding: 10px 20px;
-    }
-
-    .filters-section {
-        padding: 20px;
-        gap: 15px;
-    }
-
-    .stats-cards {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .stat-card {
-        padding: 20px;
-    }
-
-    .order-card {
-        padding: 20px;
-    }
-
-    .order-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-
-    .status-badge {
-        align-self: flex-end;
-    }
-
-    .restaurant-details h3 {
-        font-size: 19px;
-    }
-
-    .restaurant-details p {
-        font-size: 15px;
-    }
-
-    .order-id {
-        font-size: 22px;
-    }
-
-    .order-footer {
-        flex-direction: column;
-        gap: 15px;
-        align-items: flex-start;
-    }
-
-    .order-total {
-        align-self: flex-end;
-    }
-
-    .order-actions {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .action-btn {
-        padding: 12px 24px;
-    }
-
-    .stat-number {
-        font-size: 28px;
-    }
-
-    .no-orders {
-        padding: 60px 20px;
-    }
-
-    .no-orders h2 {
-        font-size: 28px;
-    }
-
-    .no-orders p {
-        font-size: 17px;
-    }
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    body {
-        font-size: 15px;
-    }
-
-    header {
-        padding: 10px 15px;
-        gap: 12px;
-    }
-
-    .logo {
-        font-size: 1.4rem;
-    }
-
-    .logo img {
-        width: 40px !important;
-    }
-
-    .logo-text {
-        display: none;
-    }
-
-    nav {
-        gap: 5px;
-        padding-top: 8px;
     }
 
     nav a {
         font-size: 0.85rem;
-        padding: 5px 10px;
+        padding: 8px 12px;
     }
 
     .perfil-btn {
@@ -761,17 +590,8 @@ nav a.active::before {
         font-size: 0.9rem;
     }
 
-    .perfil-btn img {
-        width: 35px !important;
-    }
-
-    .perfil-btn span:last-child {
-        display: none;
-    }
-
     .container {
-        padding: 0 15px;
-        margin: 20px auto;
+        padding: 0 20px;
     }
 
     .page-header h1 {
@@ -779,17 +599,13 @@ nav a.active::before {
         margin-top: 50px;
     }
 
-    .subtitle {
-        font-size: 15px;
-    }
-
     .back-btn {
-        font-size: 0.9rem;
-        padding: 8px 16px;
+        position: static;
+        margin-bottom: 20px;
+        width: fit-content;
     }
 
     .filters-section {
-        padding: 15px;
         flex-direction: column;
         align-items: stretch;
     }
@@ -797,352 +613,49 @@ nav a.active::before {
     .filter-group {
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
-    }
-
-    .filter-group label {
-        font-size: 15px;
     }
 
     .filter-select {
         width: 100%;
-        font-size: 15px;
-        padding: 10px 18px;
     }
 
     .search-box {
         min-width: 100%;
-        padding: 10px 18px;
-    }
-
-    .search-box input {
-        font-size: 15px;
-    }
-
-    .stats-cards {
-        gap: 12px;
-    }
-
-    .stat-card {
-        padding: 18px;
-        gap: 15px;
-    }
-
-    .stat-icon {
-        width: 50px;
-        height: 50px;
-    }
-
-    .stat-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    .stat-number {
-        font-size: 24px;
-    }
-
-    .stat-label {
-        font-size: 14px;
-    }
-
-    .order-card {
-        padding: 18px;
-    }
-
-    .order-header {
-        margin-bottom: 15px;
-        padding-bottom: 12px;
-    }
-
-    .order-id {
-        font-size: 20px;
-    }
-
-    .order-date {
-        font-size: 13px;
-    }
-
-    .status-badge {
-        padding: 8px 18px;
-        font-size: 13px;
-    }
-
-    .restaurant-info {
-        flex-direction: row;
-        text-align: left;
-        margin-bottom: 15px;
-    }
-
-    .restaurant-logo {
-        width: 50px;
-        height: 50px;
-        font-size: 26px;
-    }
-
-    .restaurant-details h3 {
-        font-size: 17px;
-    }
-
-    .restaurant-details p {
-        font-size: 13px;
-        line-height: 1.4;
-    }
-
-    .order-items {
-        padding: 12px;
-    }
-
-    .item {
-        padding: 8px 0;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
-    .item-qty {
-        font-size: 14px;
-        min-width: 25px;
-    }
-
-    .item-name {
-        font-size: 15px;
-        flex: 1 1 100%;
-        order: 2;
-    }
-
-    .item-price {
-        font-size: 15px;
-        order: 1;
-        margin-left: auto;
-    }
-
-    .order-footer {
-        padding-top: 12px;
-        gap: 12px;
-    }
-
-    .eco-info {
-        font-size: 14px;
-    }
-
-    .eco-info svg {
-        width: 18px;
-        height: 18px;
-    }
-
-    .order-total {
-        font-size: 16px;
-    }
-
-    .order-total strong {
-        font-size: 22px;
     }
 
     .order-actions {
-        margin-top: 15px;
-        padding-top: 15px;
-        gap: 10px;
+        flex-direction: column;
     }
 
-    .action-btn {
-        font-size: 15px;
-        padding: 11px 20px;
-    }
-
-    .no-orders {
-        padding: 50px 15px;
-    }
-
-    .no-orders svg {
-        width: 80px;
-        height: 80px;
-    }
-
-    .no-orders h2 {
-        font-size: 24px;
-    }
-
-    .no-orders p {
-        font-size: 15px;
-    }
-
-    .no-orders .action-btn {
-        min-width: 180px;
-        padding: 12px 24px;
+    .restaurant-info {
+        flex-direction: column;
+        text-align: center;
     }
 }
 
-/* Mobile pequeno */
-@media (max-width: 400px) {
-    body {
-        font-size: 14px;
+@media (max-width: 600px) {
+    .logo-text {
+        display: none;
+    }
+
+    .perfil-btn span:last-child {
+        display: none;
     }
 
     .page-header h1 {
         font-size: 24px;
     }
 
-    .subtitle {
-        font-size: 14px;
-    }
-
-    nav a {
-        font-size: 0.8rem;
-        padding: 5px 8px;
-    }
-
-    .stat-number {
-        font-size: 22px;
-    }
-
-    .stat-label {
-        font-size: 13px;
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
     }
 
     .order-id {
         font-size: 18px;
     }
 
-    .restaurant-details h3 {
-        font-size: 16px;
-    }
-
-    .restaurant-details p {
-        font-size: 12px;
-    }
-
-    .item-name {
-        font-size: 14px;
-    }
-
-    .item-price {
-        font-size: 14px;
-    }
-
     .order-total strong {
         font-size: 20px;
-    }
-
-    .action-btn {
-        font-size: 14px;
-        padding: 10px 18px;
-    }
-}
-
-/* Melhorias para touch em dispositivos móveis */
-@media (hover: none) and (pointer: coarse) {
-    /* Aumentar área de toque dos botões */
-    .action-btn {
-        min-height: 44px;
-        padding: 12px 24px;
-    }
-
-    .back-btn {
-        min-height: 44px;
-    }
-
-    .perfil-btn {
-        min-height: 44px;
-    }
-
-    nav a {
-        min-height: 40px;
-        display: flex;
-        align-items: center;
-    }
-
-    .filter-select {
-        min-height: 44px;
-    }
-
-    /* Remover hover effects em touch devices */
-    .order-card:hover {
-        transform: none;
-    }
-
-    .stat-card:hover {
-        transform: none;
-    }
-
-    /* Adicionar feedback de toque */
-    .action-btn:active {
-        transform: scale(0.98);
-        opacity: 0.9;
-    }
-
-    .back-btn:active {
-        transform: translateX(-3px) scale(0.98);
-    }
-
-    .order-card {
-        margin-bottom: 5px;
-    }
-}
-
-/* Melhorias de acessibilidade e usabilidade */
-@media (max-width: 768px) {
-    /* Melhor espaçamento entre elementos tocáveis */
-    .order-actions {
-        gap: 12px;
-    }
-
-    /* Scroll suave */
-    html {
-        scroll-behavior: smooth;
-    }
-
-    /* Prevenir zoom em inputs em iOS */
-    input,
-    select,
-    textarea {
-        font-size: 16px !important;
-    }
-
-    /* Melhor legibilidade dos textos */
-    .restaurant-details p {
-        line-height: 1.5;
-    }
-
-    .item-name {
-        line-height: 1.4;
-    }
-
-    /* Cards com melhor separação visual */
-    .order-card + .order-card {
-        margin-top: 20px;
-    }
-
-    .stat-card {
-        min-height: 100px;
-    }
-}
-
-/* Orientação paisagem em mobile */
-@media (max-width: 768px) and (orientation: landscape) {
-    .page-header h1 {
-        font-size: 28px;
-        margin-top: 20px;
-    }
-
-    .container {
-        margin: 20px auto;
-    }
-
-    .order-card {
-        padding: 18px;
-    }
-
-    .filters-section {
-        flex-direction: row;
-        flex-wrap: wrap;
-    }
-
-    .filter-group {
-        flex-direction: row;
-        flex: 0 1 auto;
-    }
-
-    .search-box {
-        flex: 1 1 100%;
     }
 }

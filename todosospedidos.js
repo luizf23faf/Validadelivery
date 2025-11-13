@@ -3,124 +3,126 @@ const pedidosData = [
     {
         id: 1248,
         restaurante: { nome: 'Baus Food - Saudável', endereco: 'Av. Anselmo Alves dos Santos, 789 - Uberlândia/MG', logo: '🥗' },
-        data: '2025-11-15',
-        hora: '20:00',
+        data: '2025-10-24',
+        hora: '12:30',
         status: 'em-andamento',
         itens: [
-            { quantidade: 1, nome: 'Salada completa com alface e molho especial', preco: 15.00 }
+            { quantidade: 1, nome: 'Salada completa com alface e molho especial', preco: 35.00 }
         ],
-        ecopontos: 20,
-        total: 15.00
+        ecopontos: 15,
+        total: 35.00
     },
     {
         id: 1247,
         restaurante: { nome: 'Pizzaria Bella Massa', endereco: 'Rua Machado de Assis, 123 - Centro - Uberlândia/MG', logo: '🍕' },
-        data: '2025-11-14',
-        hora: '19:00',
+        data: '2025-10-22',
+        hora: '18:45',
         status: 'entregue',
         itens: [
-            { quantidade: 1, nome: 'Pizza de Calabresa Grande', preco: 25.00 },
-            { quantidade: 1, nome: 'Refrigerante 2L', preco: 5.50 }
+            { quantidade: 1, nome: 'Pizza de Calabresa Grande', preco: 75.00 },
+            { quantidade: 2, nome: 'Refrigerante 2L', preco: 9.00 }
         ],
         ecopontos: 40,
-        total: 30.50
+        total: 84.00
     },
     {
         id: 1246,
         restaurante: { nome: 'Burger House Premium', endereco: 'Av. Rondon Pacheco, 456 - Tibery - Uberlândia/MG', logo: '🍔' },
-        data: '2025-11-15',
-        hora: '20:00',
+        data: '2025-10-20',
+        hora: '20:15',
         status: 'entregue',
         itens: [
-            { quantidade: 1, nome: 'Hambúrguer Artesanal', preco: 20.00 },
+            { quantidade: 2, nome: 'Hambúrguer Artesanal', preco: 50.00 },
+            { quantidade: 1, nome: 'Batata Frita Grande', preco: 12.00 }
         ],
         ecopontos: 30,
-        total: 20.00
+        total: 62.00
     },
     {
         id: 1245,
         restaurante: { nome: 'Café Pão de Queijo & CIA', endereco: 'R. Duque de Caxias, 451 - Uberlândia/MG', logo: '🥖' },
-        data: '2025-11-14',
-        hora: '19:00',
+        data: '2025-10-18',
+        hora: '19:20',
         status: 'entregue',
         itens: [
-            { quantidade: 12, nome: 'Pão de Queijo Especial', preco: 10.00 },
+            { quantidade: 12, nome: 'Pão de Queijo Especial', preco: 17.00 },
+            { quantidade: 1, nome: 'Café Expresso', preco: 8.00 }
         ],
-        ecopontos: 15,
-        total: 10.00
+        ecopontos: 13,
+        total: 25.00
     },
     {
         id: 1244,
         restaurante: { nome: 'Tuti Cozinha Vegetal', endereco: 'R. Nordau Gonçalves de Melo, 1591 - Uberlândia/MG', logo: '🍜' },
-        data: '2025-11-15',
-        hora: '20:00',
+        data: '2025-10-15',
+        hora: '21:00',
         status: 'cancelado',
         itens: [
-            { quantidade: 1, nome: 'Macarrão Vegano', preco: 15.00 }
+            { quantidade: 3, nome: 'Macarrão Vegano', preco: 17.00 }
         ],
-        ecopontos: 20,
-        total: 15.00
+        ecopontos: 8,
+        total: 17.00
     },
     {
         id: 1243,
         restaurante: { nome: 'Sublime Brigaderia', endereco: 'Av Seme Simão, 1660 - Uberlândia/MG', logo: '🧁' },
-        data: '2025-11-14',
-        hora: '20:00',
+        data: '2025-10-12',
+        hora: '13:30',
         status: 'entregue',
         itens: [
             { quantidade: 1, nome: 'Brigadeiro de Chocolate', preco: 3.00 }
         ],
-        ecopontos: 5,
+        ecopontos: 1,
         total: 3.00
     },
     {
         id: 1242,
         restaurante: { nome: 'Fava Doceria', endereco: 'Av Rondon Pacheco, 3393 - Uberlândia/MG', logo: '🎂' },
-        data: '2025-11-15',
+        data: '2025-10-10',
         hora: '19:45',
         status: 'entregue',
         itens: [
-            { quantidade: 1, nome: 'Bolo de Chocolate', preco: 25.00 }
+            { quantidade: 1, nome: 'Bolo de Chocolate', preco: 60.00 }
         ],
-        ecopontos: 25,
-        total: 25.00
+        ecopontos: 28,
+        total: 60.00
     },
     {
         id: 1241,
         restaurante: { nome: 'Cajubá Country Club', endereco: 'Av. Antonio Marques Póvoa Júnior, 35 - Uberlândia/MG', logo: '🍭' },
-        data: '2025-11-15',
-        hora: '19:30',
+        data: '2025-10-08',
+        hora: '15:20',
         status: 'entregue',
         itens: [
-            { quantidade: 1, nome: 'Pão de forma', preco: 4.00 }
+            { quantidade: 2, nome: 'Jujubas coloridas', preco: 10.00 }
         ],
-        ecopontos: 8,
-        total: 4.00
+        ecopontos: 9,
+        total: 10.00
     },
     {
         id: 1240,
         restaurante: { nome: 'Lanchonete do Bairro', endereco: 'Rua Duque de Caxias, 100 - Cazeca - Uberlândia/MG', logo: '🥪' },
-        data: '2025-11-14',
-        hora: '20:00',
+        data: '2025-10-05',
+        hora: '12:15',
         status: 'entregue',
         itens: [
-            { quantidade: 1, nome: 'X-Tudo', preco: 15.00 },
-            { quantidade: 1, nome: 'Suco Natural 300 ml', preco: 4.00 }
+            { quantidade: 1, nome: 'X-Tudo', preco: 30.00 },
+            { quantidade: 1, nome: 'Suco Natural 300 ml', preco: 6.00 }
         ],
-        ecopontos: 18,
-        total: 19.00
+        ecopontos: 15,
+        total: 36.00
     },
     {
         id: 1239,
-        restaurante: { nome: 'Cacau Show', endereco: 'Av. Afonso Pena, 574 - Centro - Uberlândia/MG', logo: '🥮' },
-        data: '2025-11-14',
-        hora: '19:00',
+        restaurante: { nome: 'Churrascaria Bom Gosto', endereco: 'Av. Getúlio Vargas, 777 - Aparecida - Uberlândia/MG', logo: '🥩' },
+        data: '2025-10-03',
+        hora: '20:45',
         status: 'entregue',
         itens: [
-            { quantidade: 1, nome: 'Panetone', preco: 25.00 }
+            { quantidade: 1, nome: 'Picanha na Brasa', preco: 89.00 }
         ],
-        ecopontos: 30,
-        total: 25.00
+        ecopontos: 50,
+        total: 89.00
     }
 ];
 

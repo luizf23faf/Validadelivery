@@ -1,140 +1,1469 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="ValidaDelivery - Salve alimentos, ganhe recompensas e ajude o planeta!">
-  <meta name="theme-color" content="#f69a01">
   <title>Pontos - ValidaDelivery</title>
-  <link rel="stylesheet" href="pontos.css">
-</head>
+  <style>
+/* ==================== Fontes ==================== */
+@import url('https://fonts.cdnfonts.com/css/instagram-sans');
+@import url('https://fonts.cdnfonts.com/css/north-seano-demo');
 
+/* ==================== Reset e Variáveis ==================== */
+:root {
+  --primary: #f28c00;
+  --primary-light: #ff9f24;
+  --primary-dark: #d97b00;
+  --primary-2: #ffb74d;
+  --secondary: #6ea56f;
+  --secondary-dark: #5a8f5b;
+  --secondary-light: #8bc48c;
+  --green-1: #56ab2f;
+  --green-2: #a8e063;
+  --accent: #f95d8b;
+  --accent-light: #ff7ba5;
+  --accent-dark: #e04872;
+  --highlight: #64b6d0;
+  --highlight-dark: #4a9db5;
+  --gold: #ffd700;
+  --background: #e8f0fa;
+  --background-alt: #d4e6f7;
+  --white: #ffffff;
+  --black: #000000;
+  --card: #ffffff;
+  --text-dark: #333333;
+  --text-medium: #666666;
+  --text-light: #999999;
+  --muted: #6b7280;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.2);
+  --shadow-xl: 0 15px 40px rgba(0, 0, 0, 0.3);
+  --shadow: 0 6px 20px rgba(15,23,42,0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 35px;
+  --radius: 14px;
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease: cubic-bezier(.2,.9,.3,1);
+  --z-header: 100;
+  --z-sidebar: 50;
+  --z-carrinho: 1000;
+  --z-modal: 2000;
+  --z-notification: 3000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Instagram Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--background) 0%, var(--background-alt) 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  margin: 0;
+  position: relative;
+}
+
+*, *::before, *::after {
+  font-family: 'Instagram Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+input, button, select, textarea {
+  font-family: 'Instagram Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: #ff9800;
+  clip-path: ellipse(100% 100% at 50% 0%);
+  z-index: 0;
+}
+
+/* ==================== Formas Geométricas ==================== */
+.geo-shape:nth-child(1) {
+  position: fixed;
+  width: 180px;
+  height: 180px;
+  background: #ffc0d3;
+  border-radius: 50%;
+  top: 100px;
+  left: 120px;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.geo-shape:nth-child(1)::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 3px,
+    rgba(255, 255, 255, 0.3) 3px,
+    rgba(255, 255, 255, 0.3) 6px
+  );
+  border-radius: 50%;
+}
+
+.geo-shape:nth-child(2) {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  border: 3px solid #ffc0d3;
+  border-radius: 50%;
+  background: transparent;
+  top: 120px;
+  right: 220px;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.geo-shape:nth-child(3) {
+  position: fixed;
+  width: 140px;
+  height: 140px;
+  background: #ffc0d3;
+  opacity: 0.4;
+  top: 100px;
+  right: 100px;
+  z-index: 0;
+  border-radius: 8px;
+}
+
+.geo-shape:nth-child(4) {
+  position: fixed;
+  width: 120px;
+  height: 120px;
+  background: #c8e6d5;
+  border: 3px solid #d5f0e1;
+  opacity: 0.5;
+  top: 380px;
+  left: 100px;
+  z-index: 0;
+  border-radius: 8px;
+}
+
+.geo-shape:nth-child(5) {
+  position: fixed;
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 35px solid #ffd54f;
+  opacity: 0.6;
+  top: 200px;
+  left: 220px;
+  z-index: 0;
+}
+
+.geo-shape:nth-child(6) {
+  position: fixed;
+  width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 40px solid #ffd54f;
+  opacity: 0.4;
+  bottom: 180px;
+  left: 60px;
+  z-index: 0;
+}
+
+.geo-shape:nth-child(6)::after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 40px;
+  background-image: radial-gradient(circle, #aaa 1px, transparent 1px);
+  background-size: 5px 5px;
+  bottom: -40px;
+  left: -25px;
+}
+
+.geo-shape:nth-child(7) {
+  position: fixed;
+  width: 160px;
+  height: 160px;
+  background: #c8e6d5;
+  border-radius: 50%;
+  opacity: 0.5;
+  bottom: 220px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.geo-shape:nth-child(7)::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 4px,
+    rgba(0, 0, 0, 0.08) 4px,
+    rgba(0, 0, 0, 0.08) 8px
+  );
+}
+
+.geo-shape:nth-child(8) {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  background: transparent;
+  border-radius: 50%;
+  bottom: 280px;
+  right: 160px;
+  opacity: 0.4;
+  z-index: 0;
+  background-image: radial-gradient(circle, #999 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.geo-shape:nth-child(9) {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 3px solid #b0b0b0;
+  border-radius: 50%;
+  background: transparent;
+  bottom: 400px;
+  left: 140px;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.geo-shape:nth-child(10) {
+  position: fixed;
+  width: 45px;
+  height: 45px;
+  border: 3px solid #ffb74d;
+  border-radius: 50%;
+  background: transparent;
+  bottom: 140px;
+  right: 120px;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.geo-shape:nth-child(11) {
+  position: fixed;
+  width: 120px;
+  height: 30px;
+  top: 320px;
+  left: 160px;
+  opacity: 0.3;
+  z-index: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 8px,
+    #b0b0b0 8px,
+    #b0b0b0 10px
+  );
+  clip-path: path('M0,15 Q15,5 30,15 T60,15 T90,15 T120,15');
+  border-bottom: 2px solid #b0b0b0;
+}
+
+.geo-shape:nth-child(12) {
+  position: fixed;
+  width: 100px;
+  height: 25px;
+  bottom: 320px;
+  left: 200px;
+  opacity: 0.3;
+  z-index: 0;
+  border-bottom: 2px solid #b0b0b0;
+}
+
+.geo-shape:nth-child(13) {
+  position: fixed;
+  width: 80px;
+  height: 60px;
+  top: 260px;
+  left: 60px;
+  opacity: 0.25;
+  z-index: 0;
+  background-image: linear-gradient(
+      135deg,
+      transparent 48%,
+      #b0b0b0 48%,
+      #b0b0b0 52%,
+      transparent 52%
+    ),
+    linear-gradient(45deg, transparent 48%, #b0b0b0 48%, #b0b0b0 52%, transparent 52%);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+}
+
+.geo-shape:nth-child(14) {
+  position: fixed;
+  width: 70px;
+  height: 50px;
+  bottom: 200px;
+  right: 260px;
+  opacity: 0.25;
+  z-index: 0;
+  background-image: linear-gradient(
+      135deg,
+      transparent 48%,
+      #b0b0b0 48%,
+      #b0b0b0 52%,
+      transparent 52%
+    ),
+    linear-gradient(45deg, transparent 48%, #b0b0b0 48%, #b0b0b0 52%, transparent 52%);
+  background-size: 15px 15px;
+  background-position: 0 0, 7.5px 7.5px;
+}
+
+.geo-shape:nth-child(15) {
+  position: fixed;
+  width: 0;
+  height: 0;
+  border-left: 35px solid transparent;
+  border-right: 35px solid transparent;
+  border-bottom: 60px solid #ffcc80;
+  opacity: 0.5;
+  bottom: 260px;
+  right: 340px;
+  z-index: 0;
+}
+
+.geo-shape:nth-child(16) {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 120px;
+  left: 300px;
+  opacity: 0.3;
+  z-index: 0;
+  background-image: radial-gradient(circle, #999 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* ==================== Header ==================== */
+header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  padding: 18px 50px;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(242, 140, 0, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  transition: var(--transition);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.logo:hover .logo-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.logo-text {
+  font-family: 'North Seano Demo', 'Instagram Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-dark);
+}
+
+header nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 1.05rem;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  transition: var(--transition);
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: var(--text-dark);
+  transition: var(--transition);
+  border-radius: 3px;
+}
+
+.nav-link:hover::before,
+.nav-link.active::before {
+  width: 80%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.nav-link:active {
+  transform: translateY(0);
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+}
+
+.perfil {
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+  padding: 10px 24px;
+  border-radius: 25px;
+  color: var(--white);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(110, 165, 111, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+  text-decoration: none;
+}
+
+.perfil:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(110, 165, 111, 0.6);
+}
+
+.perfil:active {
+  transform: translateY(-1px);
+}
+
+.perfil-icon {
+  font-size: 1.2rem;
+}
+
+/* ==================== Layout container ==================== */
+.wrap {
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.content {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Points card */
+.points-card {
+  background: linear-gradient(135deg, var(--green-1), var(--green-2));
+  color: white;
+  border-radius: 10px;
+  padding: 14px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.08);
+}
+
+.points-card::before {
+  content: '🌍';
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  font-size: 90px;
+  opacity: 0.08;
+}
+
+.points-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.points-title {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.points-sub {
+  font-size: 11px;
+  opacity: 0.95;
+}
+
+.mascot {
+  font-size: 36px;
+  margin: 10px 0 5px;
+  animation: bounce 2000ms var(--ease) infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.points-value {
+  font-size: 32px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.points-label {
+  font-size: 11px;
+  opacity: 0.95;
+  margin-top: 6px;
+}
+
+.points-value-money {
+  font-size: 12px;
+  opacity: 0.95;
+  margin-top: 3px;
+}
+
+.impact-grid {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.impact {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: center;
+  min-width: 100px;
+}
+
+.impact .num {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.impact .lbl {
+  font-size: 11px;
+  opacity: 0.95;
+}
+
+.earn-btn {
+  display: inline-block;
+  margin-top: 12px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(242, 140, 0, 0.18);
+  transition: transform 200ms ease;
+}
+
+.earn-btn:hover {
+  transform: scale(1.02);
+}
+
+.section {
+  background: linear-gradient(135deg, rgba(74, 144, 226, 0.95), rgba(107, 163, 232, 0.95));
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(14, 18, 34, 0.15);
+  backdrop-filter: blur(10px);
+}
+
+.section h2 {
+  font-size: 14px;
+  color: #fff;
+  margin-bottom: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mission {
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.9), rgba(255, 170, 201, 0.9));
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.mission .title {
+  font-weight: 800;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mission .desc {
+  font-size: 13px;
+  opacity: 0.95;
+  margin-top: 6px;
+}
+
+.mission .prize {
+  display: inline-block;
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.checkin-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day {
+  background: #f2f4f7;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 160ms var(--ease);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.day.done {
+  background: linear-gradient(90deg, var(--green-1), var(--green-2));
+  color: white;
+}
+
+.day.current {
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: white;
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(242, 140, 0, 0.12);
+}
+
+.day.future {
+  background: #fafafa;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.day.current:hover {
+  transform: scale(1.06);
+}
+
+.streak {
+  margin-top: 12px;
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.streak-desc {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.reward {
+  background: linear-gradient(135deg, rgba(255, 107, 157, 0.85), rgba(255, 170, 201, 0.85));
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.reward .emoji {
+  font-size: 32px;
+}
+
+.reward .name {
+  font-weight: 800;
+  margin-top: 8px;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.reward .cost {
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.reward .redeem {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform 200ms ease;
+}
+
+.reward .redeem:hover {
+  transform: scale(1.05);
+}
+
+.history-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.hist-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.hist-eco {
+  background: linear-gradient(90deg, #56ab2f, #a8e063);
+  color: white;
+}
+
+.hist-rec {
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+  color: white;
+}
+
+.hist-redeem {
+  background: linear-gradient(90deg, #ff8c00, #fda085);
+  color: white;
+}
+
+.hist-info {
+  flex: 1;
+}
+
+.hist-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.hist-desc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2px;
+}
+
+.hist-time {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+.hist-value {
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.plus {
+  color: #a8e063;
+}
+
+.minus {
+  color: #fda085;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 12, 20, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 18px;
+  width: min(520px, 92%);
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.2);
+}
+
+.modal h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.modal .row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.modal .opt {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #eef2f6;
+  cursor: pointer;
+  background: #fbfbfc;
+  transition: all 200ms ease;
+}
+
+.modal .opt:hover {
+  background: #f0f2f5;
+  transform: translateY(-2px);
+}
+
+.modal .close {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: #0f1724;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.3);
+  transform: translateY(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 260ms var(--ease);
+  z-index: 1300;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 720px) {
+  body { padding: 0; }
+  header {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-radius: 0;
+  }
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+    gap: 15px;
+  }
+  .nav-link {
+    font-size: 0.95rem;
+    padding: 6px 12px;
+  }
+  .logo {
+    font-size: 1.2rem;
+  }
+  .logo-icon {
+    width: 35px;
+    height: 35px;
+  }
+  .wrap {
+    margin: 0;
+  }
+  .content {
+    padding: 20px 16px;
+  }
+  .points-value {
+    font-size: 34px;
+  }
+  .mascot {
+    font-size: 36px;
+  }
+  .checkin-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .impact-grid {
+    flex-direction: column;
+  }
+  .impact {
+    min-width: auto;
+    width: 100%;
+  }
+}
+  </style>
+</head>
 <body>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+  <div class="geo-shape"></div>
+
   <header>
     <div class="logo">
-      <div class="logo-icon"><img src="img/Captura de tela 2025-10-06 162710.png" width="50" alt="Logo ValidaDelivery"></div>
+      <img src="img/Captura de tela 2025-10-06 162710.png" alt="ValidaDelivery Logo" class="logo-icon" width="50">
       <span class="logo-text">ValidaDelivery</span>
     </div>
     <nav>
-      <a href="teladepedidos.html" class="nav-link active" aria-current="page">
-        <span aria-hidden="true">Início</span>
-        <span></span>
+      <a href="./teladepedidos.html" class="nav-link">
+        <span class="nav-icon"></span>
+        Início
       </a>
-      <a href="pontos.html" class="nav-link">
-        <span aria-hidden="true">Pontos</span>
-        <span></span>
+      <a href="pontos.html" class="nav-link active">
+        <span class="nav-icon"></span>
+        Pontos
       </a>
-      <a href="passe.html" class="nav-link">
-        <span aria-hidden="true">Passe</span>
-        <span></span>
+      <a href="passse.html" class="nav-link">
+        <span class="nav-icon"></span>
+        Passe
       </a>
       <a href="ecoponto.html" class="nav-link">
-        <span aria-hidden="true">Ecopontos</span>
-        <span></span>
+        <span class="nav-icon"></span>
+        Ecopontos
       </a>
     </nav>
-    <a href="#" class="perfil" aria-label="Ir para perfil">
-      <img src="img/Captura_de_tela_2025-10-22_165502-removebg-preview (1).png" width="50">
-      <span>Perfil</span>
-    </a>
+    <a href="./perfil.html" class="perfil" aria-label="Acessar perfil">
+            <h1>👤</h1>
+        </a>
   </header>
 
-  <main class="content">
-    <!-- Points Card -->
-    <section class="points-card" aria-labelledby="points-title">
-      <div class="points-top">
-        <div>
-          <h1 id="points-title" class="points-title">🌱 PONTOS VALIDADELIVERY</h1>
-          <p class="points-sub">Salve alimentos e ganhe recompensas</p>
+  <div class="wrap" role="application" aria-label="Painel EcoPontos">
+    <div class="content">
+      <section class="points-card" aria-labelledby="pointsTitle">
+        <div class="points-top">
+          <div>
+            <div id="pointsTitle" class="points-title">🌱 PONTOS VALIDADELIVERY</div>
+            <div class="points-sub">Salve alimentos e ganhe recompensas</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-size:12px; color: rgba(255,255,255,0.95)">Seu saldo</div>
+            <div id="pointsDisplay" class="points-value" aria-live="polite">156</div>
+          </div>
         </div>
-        <div style="text-align:right">
-          <div style="font-size:12px; color: rgba(255,255,255,0.95)">Seu saldo</div>
-          <div id="pointsDisplay" class="points-value" aria-live="polite">2450</div>
+
+        <div class="points-label">Pontos Disponíveis</div>
+        <div id="moneyApprox" class="points-value-money">≈ R$ 8,45 em descontos</div>
+
+        <div class="impact-grid" role="list">
+          <div class="impact" role="listitem">
+            <div class="num" id="mealsSaved">12</div>
+            <div class="lbl">🍔 Refeições Salvas</div>
+          </div>
+          <div class="impact" role="listitem">
+            <div class="num" id="co2avoided">3.2kg</div>
+            <div class="lbl">♻️ CO₂ Evitado</div>
+          </div>
         </div>
-      </div>
 
-      <div class="points-label">Pontos Disponíveis</div>
-      <div id="moneyApprox" class="points-value-money" aria-live="polite">≈ R$ 24,50 em descontos</div>
+        <button class="earn-btn" id="openEarn">🌟 GANHE MAIS PONTOS</button>
+      </section>
 
-      <div class="progress-section">
-        <div class="progress-header">
-          <div>Próxima recompensa em:</div>
-          <div><span id="pointsToNext" aria-live="polite">50</span> pontos</div>
+      <section class="section">
+        <h2>🎯 Missões Sustentáveis</h2>
+        <div class="mission">
+          <div class="title">🔥 Missão Semanal Ativa</div>
+          <div class="desc">Salve 5 produtos próximos da validade esta semana</div>
+          <div class="prize">+50 Pontos Bônus 🎁</div>
         </div>
-        <div class="progress-bar-container" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+      </section>
+
+      <section class="section">
+        <h2>📅 Check-in Sustentável</h2>
+        <div id="checkinGrid" class="checkin-grid" aria-label="grid de checkin">
         </div>
-      </div>
 
-      <div class="impact-grid">
-        <div class="impact">
-          <div class="num" id="mealsSaved" aria-live="polite">24</div>
-          <div class="lbl">🍔 Refeições Salvas</div>
+        <div class="streak" id="streakInfo">
+          <div class="streak-title">🔥 0 Dias Salvando o Planeta</div>
+          <div class="streak-desc">Faça check-in diariamente para ganhar bônus</div>
         </div>
-        <div class="impact">
-          <div class="num" id="co2avoided" aria-live="polite">6.4kg</div>
-          <div class="lbl">♻️ CO₂ Evitado</div>
+      </section>
+
+      <section class="section">
+        <h2>🎁 Trocar Pontos</h2>
+        <div class="rewards-grid" id="rewardsGrid">
         </div>
-      </div>
+      </section>
 
-      <button class="earn-btn" id="openEarn" aria-label="Abrir menu para ganhar mais pontos">
-        🌟 GANHE MAIS PONTOS
-      </button>
-    </section>
+      <section class="section">
+        <h2>📋 Histórico de Impacto</h2>
+        <div id="historyList" aria-live="polite">
+        </div>
+      </section>
+    </div>
+  </div>
 
-    <!-- Missions -->
-    <section class="section" aria-labelledby="missions-title">
-      <h2 id="missions-title">🎯 Missões Sustentáveis</h2>
-      <div class="mission">
-        <div class="title">🔥 Missão Semanal Ativa</div>
-        <div class="desc">Salve 5 produtos próximos da validade esta semana</div>
-        <div class="prize">+50 Pontos Bônus 🎁</div>
-      </div>
-    </section>
-
-    <!-- Check-in -->
-    <section class="section" aria-labelledby="checkin-title">
-      <h2 id="checkin-title">📅 Check-in Sustentável</h2>
-      <div id="checkinGrid" class="checkin-grid" role="group" aria-label="Dias da semana para check-in"></div>
-      <div class="streak" id="streakInfo" role="status" aria-live="polite">
-        <div class="streak-title">🔥 0 Dias Salvando o Planeta</div>
-        <div class="streak-desc">Faça check-in diariamente para ganhar bônus</div>
-      </div>
-    </section>
-
-    <!-- Rewards -->
-    <section class="section" aria-labelledby="rewards-title">
-      <h2 id="rewards-title">🎁 Trocar Pontos</h2>
-      <div class="rewards-grid" id="rewardsGrid" role="list"></div>
-    </section>
-
-    <!-- History -->
-    <section class="section" aria-labelledby="history-title">
-      <h2 id="history-title">📋 Histórico de Impacto</h2>
-      <div id="historyList" role="list"></div>
-    </section>
-  </main>
-
-  <!-- Modal -->
-  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal" id="modalWindow">
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" id="modalWindow" role="document">
       <h3 id="modalTitle">Modal</h3>
       <div id="modalBody" style="margin-top:8px"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:16px">
-        <button class="close" id="modalCancel" aria-label="Fechar modal">Fechar</button>
-        <button class="close" id="modalConfirm" aria-label="Confirmar ação"
-          style="background:linear-gradient(90deg,var(--primary),var(--primary-light)); color:white">
-          Confirmar
-        </button>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px">
+        <button class="close" id="modalCancel">Fechar</button>
+        <button class="close" id="modalConfirm" style="background:linear-gradient(90deg,var(--primary),var(--primary-light)); color:white">Confirmar</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="pontos.js"></script>
+  <script>
+let userData = {
+  points: 156,
+  mealsSaved: 12,
+  co2Avoided: 3.2,
+  streak: 0,
+  lastCheckin: null,
+  lastBonus: null,
+  history: [
+    { type: 'eco', title: 'Produto Salvo', desc: 'Queijo próximo do vencimento', points: 15, time: '2 horas atrás' },
+    { type: 'rec', title: 'Bônus de Recorrência', desc: '3 dias seguidos salvando alimentos', points: 25, time: '1 dia atrás' },
+    { type: 'redeem', title: 'Resgate de Recompensa', desc: 'Cupom R$ 5 OFF', points: -50, time: '2 dias atrás' }
+  ],
+  checkins: []
+};
+
+const rewards = [
+  { emoji: '🎫', name: 'R$ 5 OFF', cost: 50, desc: 'Desconto em qualquer compra' },
+  { emoji: '🍕', name: 'R$ 10 OFF', cost: 100, desc: 'Desconto em alimentos' },
+  { emoji: '🎁', name: 'R$ 20 OFF', cost: 200, desc: 'Desconto especial' },
+  { emoji: '🌟', name: 'Frete Grátis', cost: 75, desc: 'Em compras acima de R$ 30' },
+  { emoji: '💚', name: 'Kit Eco', cost: 150, desc: 'Produtos sustentáveis' },
+  { emoji: '🏆', name: 'VIP 1 Mês', cost: 300, desc: 'Acesso premium' }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+  setupEventListeners();
+});
+
+function renderAll() {
+  renderPoints();
+  renderCheckinGrid();
+  renderRewards();
+  renderHistory();
+  updateStreak();
+}
+
+function renderPoints() {
+  const pointsDisplay = document.getElementById('pointsDisplay');
+  const moneyApprox = document.getElementById('moneyApprox');
+  const mealsSaved = document.getElementById('mealsSaved');
+  const co2avoided = document.getElementById('co2avoided');
+
+  if (pointsDisplay) pointsDisplay.textContent = userData.points;
+  if (moneyApprox) {
+    const value = (userData.points * 0.0542).toFixed(2);
+    moneyApprox.textContent = `≈ R$ ${value} em descontos`;
+  }
+  if (mealsSaved) mealsSaved.textContent = userData.mealsSaved;
+  if (co2avoided) co2avoided.textContent = `${userData.co2Avoided}kg`;
+}
+
+function renderCheckinGrid() {
+  const grid = document.getElementById('checkinGrid');
+  if (!grid) return;
+
+  const today = new Date();
+  const startOfWeek = new Date(today);
+  startOfWeek.setDate(today.getDate() - today.getDay());
+
+  grid.innerHTML = '';
+  const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(startOfWeek);
+    date.setDate(startOfWeek.getDate() + i);
+    const dateStr = date.toISOString().split('T')[0];
+    const isToday = dateStr === today.toISOString().split('T')[0];
+    const isDone = userData.checkins.includes(dateStr);
+    const isFuture = date > today;
+
+    const dayDiv = document.createElement('div');
+    dayDiv.className = `day ${isDone ? 'done' : ''} ${isToday ? 'current' : ''} ${isFuture ? 'future' : ''}`;
+    dayDiv.innerHTML = `
+      <div style="font-size:10px">${days[i]}</div>
+      <div style="font-size:18px">${isDone ? '✓' : date.getDate()}</div>
+    `;
+
+    if (isToday && !isDone) {
+      dayDiv.addEventListener('click', () => doCheckin(dateStr));
+    }
+
+    grid.appendChild(dayDiv);
+  }
+}
+
+function renderRewards() {
+  const grid = document.getElementById('rewardsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = rewards.map((r, idx) => `
+    <div class="reward">
+      <div class="emoji">${r.emoji}</div>
+      <div class="name">${r.name}</div>
+      <div class="cost">${r.cost} EcoPontos</div>
+      <button class="redeem" onclick="redeemReward(${idx})">Resgatar</button>
+    </div>
+  `).join('');
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  if (!list) return;
+
+  if (userData.history.length === 0) {
+    list.innerHTML = '<div style="text-align:center; color:rgba(255,255,255,0.7); padding:20px">Nenhuma atividade ainda</div>';
+    return;
+  }
+
+  list.innerHTML = userData.history.map(h => `
+    <div class="history-item">
+      <div class="hist-icon hist-${h.type}">
+        ${h.type === 'eco' ? '🌱' : h.type === 'rec' ? '🔥' : '🎁'}
+      </div>
+      <div class="hist-info">
+        <div class="hist-title">${h.title}</div>
+        <div class="hist-desc">${h.desc}</div>
+        <div class="hist-time">${h.time}</div>
+      </div>
+      <div class="hist-value ${h.points > 0 ? 'plus' : 'minus'}">
+        ${h.points > 0 ? '+' : ''}${h.points}
+      </div>
+    </div>
+  `).join('');
+}
+
+function updateStreak() {
+  const streakInfo = document.getElementById('streakInfo');
+  if (!streakInfo) return;
+
+  const streak = calculateStreak();
+  userData.streak = streak;
+
+  streakInfo.innerHTML = `
+    <div class="streak-title">🔥 ${streak} ${streak === 1 ? 'Dia' : 'Dias'} Salvando o Planeta</div>
+    <div class="streak-desc">${streak === 0 ? 'Faça check-in diariamente para ganhar bônus' : 'Continue assim! Cada dia conta!'}</div>
+  `;
+}
+
+function calculateStreak() {
+  if (userData.checkins.length === 0) return 0;
+
+  const sorted = [...userData.checkins].sort().reverse();
+  const today = new Date().toISOString().split('T')[0];
+  
+  let streak = 0;
+  let currentDate = new Date(today);
+
+  for (const checkin of sorted) {
+    const checkinDate = new Date(checkin);
+    const daysDiff = Math.floor((currentDate - checkinDate) / (1000 * 60 * 60 * 24));
+
+    if (daysDiff === streak) {
+      streak++;
+    } else {
+      break;
+    }
+  }
+
+  return streak;
+}
+
+function doCheckin(dateStr) {
+  if (userData.checkins.includes(dateStr)) {
+    showToast('Você já fez check-in hoje! 🎉');
+    return;
+  }
+
+  userData.checkins.push(dateStr);
+  userData.lastCheckin = dateStr;
+  
+  const bonusPoints = 10;
+  const streak = calculateStreak();
+  const streakBonus = streak > 0 && streak % 3 === 0 ? 25 : 0;
+  const totalPoints = bonusPoints + streakBonus;
+
+  userData.points += totalPoints;
+  
+  userData.history.unshift({
+    type: 'rec',
+    title: 'Check-in Diário',
+    desc: streakBonus > 0 ? `+${bonusPoints} base + ${streakBonus} bônus de sequência` : 'Parabéns por salvar o planeta hoje!',
+    points: totalPoints,
+    time: 'Agora'
+  });
+
+  renderAll();
+  showToast(`🎉 +${totalPoints} EcoPontos! ${streakBonus > 0 ? 'Bônus de sequência!' : ''}`);
+}
+
+function redeemReward(idx) {
+  const reward = rewards[idx];
+  
+  if (userData.points < reward.cost) {
+    showToast(`Você precisa de ${reward.cost - userData.points} EcoPontos a mais! 🌱`);
+    return;
+  }
+
+  showModal(
+    '🎁 Resgatar Recompensa',
+    `
+      <div style="text-align:center">
+        <div style="font-size:48px; margin:12px 0">${reward.emoji}</div>
+        <div style="font-size:18px; font-weight:700; margin-bottom:8px">${reward.name}</div>
+        <div style="color:#666; margin-bottom:12px">${reward.desc}</div>
+        <div style="font-size:14px; color:#999">Custo: ${reward.cost} EcoPontos</div>
+      </div>
+    `,
+    () => {
+      userData.points -= reward.cost;
+      
+      userData.history.unshift({
+        type: 'redeem',
+        title: 'Recompensa Resgatada',
+        desc: reward.name,
+        points: -reward.cost,
+        time: 'Agora'
+      });
+
+      renderAll();
+      showToast(`🎉 ${reward.name} resgatado com sucesso!`);
+    }
+  );
+}
+
+function setupEventListeners() {
+  const openEarn = document.getElementById('openEarn');
+  if (openEarn) {
+    openEarn.addEventListener('click', () => {
+      showModal(
+        '🌟 Ganhe Mais EcoPontos',
+        `
+          <div class="row">
+            <div class="opt" onclick="earnPoints('product')">
+              <div style="font-size:32px">🛒</div>
+              <div style="font-weight:700; margin-top:8px">Salvar Produto</div>
+              <div style="font-size:13px; color:#666">+15 EcoPontos</div>
+            </div>
+            <div class="opt" onclick="earnPoints('daily')">
+              <div style="font-size:32px">📅</div>
+              <div style="font-weight:700; margin-top:8px">Check-in Diário</div>
+              <div style="font-size:13px; color:#666">+10 EcoPontos</div>
+            </div>
+            <div class="opt" onclick="earnPoints('share')">
+              <div style="font-size:32px">📢</div>
+              <div style="font-weight:700; margin-top:8px">Compartilhar</div>
+              <div style="font-size:13px; color:#666">+20 EcoPontos</div>
+            </div>
+            <div class="opt" onclick="earnPoints('review')">
+              <div style="font-size:32px">⭐</div>
+              <div style="font-weight:700; margin-top:8px">Avaliar Produto</div>
+              <div style="font-size:13px; color:#666">+5 EcoPontos</div>
+            </div>
+          </div>
+        `
+      );
+    });
+  }
+
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCancel = document.getElementById('modalCancel');
+  
+  if (modalBackdrop) {
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) hideModal();
+    });
+  }
+  
+  if (modalCancel) {
+    modalCancel.addEventListener('click', hideModal);
+  }
+}
+
+window.earnPoints = function(type) {
+  const actions = {
+    product: { points: 15, title: 'Produto Salvo', desc: 'Você ajudou a reduzir desperdício!', meals: 1, co2: 0.3 },
+    daily: { points: 10, title: 'Check-in Diário', desc: 'Continue assim!' },
+    share: { points: 20, title: 'Compartilhamento', desc: 'Obrigado por espalhar a palavra!' },
+    review: { points: 5, title: 'Avaliação', desc: 'Sua opinião é importante!' }
+  };
+
+  const action = actions[type];
+  if (!action) return;
+
+  userData.points += action.points;
+  
+  if (action.meals) {
+    userData.mealsSaved += action.meals;
+    userData.co2Avoided += action.co2;
+  }
+
+  userData.history.unshift({
+    type: 'eco',
+    title: action.title,
+    desc: action.desc,
+    points: action.points,
+    time: 'Agora'
+  });
+
+  renderAll();
+  hideModal();
+  showToast(`🎉 +${action.points} EcoPontos!`);
+};
+
+function showModal(title, body, onConfirm = null) {
+  const backdrop = document.getElementById('modalBackdrop');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const confirmBtn = document.getElementById('modalConfirm');
+
+  if (modalTitle) modalTitle.textContent = title;
+  if (modalBody) modalBody.innerHTML = body;
+  
+  if (onConfirm) {
+    confirmBtn.style.display = 'block';
+    confirmBtn.onclick = () => {
+      onConfirm();
+      hideModal();
+    };
+  } else {
+    confirmBtn.style.display = 'none';
+  }
+
+  if (backdrop) {
+    backdrop.style.display = 'flex';
+    backdrop.setAttribute('aria-hidden', 'false');
+  }
+}
+
+function hideModal() {
+  const backdrop = document.getElementById('modalBackdrop');
+  if (backdrop) {
+    backdrop.style.display = 'none';
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 3000);
+}
+  </script>
+  <img src="img/acessibilidade-768x512-removebg-preview.png" width="100">
 </body>
-
 </html>

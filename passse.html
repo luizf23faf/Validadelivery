@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passe - Validade Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/instagram-sans" rel="stylesheet">
+    <style>
+        @charset "UTF-8";
+
+/* ==================== FONTE NORTH SEANO DEMO ==================== */
+@font-face {
+    font-family: 'North Seano Demo';
+    src: url('https://fonts.cdnfonts.com/s/96623/NorthSeanoDemo.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ==================== FONTE INSTAGRAM SANS ==================== */
+@font-face {
+    font-family: 'Instagram Sans Headline';
+    font-style: normal;
+    font-weight: normal;
+    src: local('Instagram Sans Headline Regular'), 
+         url('fonts/Instagram Sans Headline.woff') format('woff');
+}
+
+h1, h2 {
+    font-family: 'Instagram Sans Headline', 'Instagram Sans', 'Poppins', sans-serif;
+}
+
+/* ==================== VARIÁVEIS CSS ==================== */
+:root {
+  /* Cores principais */
+  --primary-500: #f28c00;
+  --primary-600: #ff9f24;
+  
+  /* Verde para Starter */
+  --green-500: #10b981;
+  --green-600: #059669;
+  --green-50: #ecfdf5;
+  --green-100: #d1fae5;
+  
+  /* Rosa para Pro */
+  --pink-500: #ec4899;
+  --pink-600: #db2777;
+  --pink-50: #fdf2f8;
+  --pink-100: #fce7f3;
+  
+  /* Neutros */
+  --white: #fff;
+  --black: #000;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  
+  /* Background */
+  --bg-primary: #e8f0fa;
+  --bg-secondary: #d4e6f7;
+  
+  /* Sombras */
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.18);
+  --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.25);
+  
+  /* Transições */
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Border radius */
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* Fonte */
+  --font-sans: 'Instagram Sans', 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  
+  /* Espaçamentos */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+}
+
+/* ==================== RESET ==================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--gray-900);
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ==================== HEADER ==================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-4);
+  align-items: center;
+  padding: 1.25rem 4%;
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  box-shadow: var(--shadow-md);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 700;
+  color: var(--black);
+  font-size: 1.5rem;
+}
+
+.logo-text {
+  font-family: 'North Seano Demo', 'Instagram Sans Headline', 'Instagram Sans', 'Poppins', sans-serif;
+}
+
+.logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  color: var(--black);
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: none;
+  transition: all var(--transition-base);
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+nav a.active {
+  background: rgba(255, 255, 255, 0.25);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+.perfil-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--green-500);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.125rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base);
+}
+
+.perfil-btn:hover {
+  transform: translateY(-2px);
+}
+
+.perfil-btn img {
+  width: 60px;
+  height: 60px;
+}
+
+/* ==================== MAIN CONTENT ==================== */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3rem) 4%;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: var(--space-12);
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  padding: clamp(2rem, 4vw, 3.5rem) clamp(1rem, 3vw, 2rem);
+  border-radius: 40px;
+  box-shadow: var(--shadow-lg);
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: var(--space-3);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-subtitle {
+  color: rgba(0, 0, 0, 0.8);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 500;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ==================== CARDS ==================== */
+.cards-container {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--white);
+  padding: clamp(2rem, 5vw, 3rem);
+  border-radius: 30px;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: visible;
+  border: 4px solid;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+/* CARD STARTER - VERDE */
+.card.starter {
+  border-color: var(--green-500);
+  background: linear-gradient(to bottom, var(--green-50) 0%, var(--green-100) 15%, var(--white) 35%);
+}
+
+.card.starter:hover {
+  box-shadow: 0 20px 60px rgba(16, 185, 129, 0.3);
+}
+
+/* CARD PRO - ROSA */
+.card.pro {
+  border-color: var(--pink-500);
+  background: linear-gradient(to bottom, var(--pink-50) 0%, var(--pink-100) 15%, var(--white) 35%);
+}
+
+.card.pro:hover {
+  box-shadow: 0 20px 60px rgba(236, 72, 153, 0.3);
+}
+
+/* Badge superior */
+.card-badge {
+  position: absolute;
+  top: -18px;
+  right: clamp(1rem, 3vw, 2rem);
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-size: clamp(0.7rem, 1.5vw, 0.875rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+
+.starter-badge {
+  background: var(--green-500);
+  color: var(--white);
+}
+
+.pro-badge {
+  background: var(--pink-500);
+  color: var(--white);
+  animation: pulseBadge 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulseBadge {
+  0%, 100% { 
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+/* Ícone do plano */
+.plan-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-5);
+  margin-top: var(--space-3);
+}
+
+.plan-icon svg {
+  width: clamp(50px, 8vw, 80px);
+  height: clamp(50px, 8vw, 80px);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+}
+
+/* Título do plano */
+.pricing-plan {
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: var(--space-4);
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  letter-spacing: 0.15em;
+}
+
+.card.starter .pricing-plan {
+  color: var(--green-600);
+}
+
+.card.pro .pricing-plan {
+  color: var(--pink-600);
+}
+
+/* Preço */
+.price-value {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: var(--space-2);
+}
+
+.price-number {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.card.starter .price-number {
+  background: linear-gradient(135deg, var(--green-500) 0%, var(--green-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card.pro .price-number {
+  background: linear-gradient(135deg, var(--pink-500) 0%, var(--pink-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.price-period {
+  font-size: clamp(0.875rem, 2vw, 1.125rem);
+  color: var(--gray-500);
+  font-weight: 600;
+}
+
+.pricing-note {
+  text-align: center;
+  font-size: clamp(0.875rem, 1.8vw, 1.0625rem);
+  color: var(--gray-500);
+  margin-bottom: var(--space-8);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Lista de recursos */
+.check-list {
+  list-style: none;
+  margin: var(--space-6) 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2vw, 1rem);
+  flex-grow: 1;
+}
+
+.check-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+  color: var(--gray-800);
+  font-weight: 500;
+}
+
+.check-list-item::before {
+  content: '✓';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(22px, 3vw, 26px);
+  height: clamp(22px, 3vw, 26px);
+  border-radius: 50%;
+  background: var(--green-500);
+  color: var(--white);
+  font-weight: 900;
+  font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+}
+
+.card.pro .check-list-item::before {
+  background: var(--pink-500);
+  box-shadow: 0 2px 6px rgba(236, 72, 153, 0.3);
+}
+
+/* Botão de compra */
+.btn-purchase {
+  width: 100%;
+  padding: clamp(1rem, 2.5vw, 1.25rem) var(--space-8);
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  border: none;
+  cursor: pointer;
+  min-height: 58px;
+  transition: all var(--transition-base);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+  margin-top: auto;
+}
+
+.card.starter .btn-purchase {
+  background: linear-gradient(135deg, var(--green-500) 0%, var(--green-600) 100%);
+}
+
+.card.starter .btn-purchase:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(16, 185, 129, 0.4);
+}
+
+.card.pro .btn-purchase {
+  background: linear-gradient(135deg, var(--pink-500) 0%, var(--pink-600) 100%);
+}
+
+.card.pro .btn-purchase:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(236, 72, 153, 0.4);
+}
+
+/* ==================== MODAL ==================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  padding: var(--space-4);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: var(--white);
+  width: 100%;
+  max-width: 620px;
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xl);
+  max-height: 90vh;
+  overflow: auto;
+  position: relative;
+}
+
+.modal::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  border-top-left-radius: var(--radius-xl);
+  border-top-right-radius: var(--radius-xl);
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.modal-title {
+  font-weight: 800;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--gray-500);
+  font-size: 1.5rem;
+  border-radius: 50%;
+  transition: all var(--transition-base);
+}
+
+.modal-close:hover {
+  background: var(--gray-100);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: var(--space-4) 0;
+}
+
+.plan-summary {
+  text-align: center;
+  padding: var(--space-4);
+  background: linear-gradient(to bottom, var(--gray-50), var(--white));
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+
+.plan-summary h3 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-2);
+}
+
+.plan-summary .price {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Formulário */
+.form-group {
+  margin-bottom: var(--space-4);
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  color: var(--gray-900);
+  font-size: 0.875rem;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.form-group input {
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gray-200);
+  font-family: inherit;
+  background: var(--white);
+  transition: all var(--transition-base);
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-500);
+  box-shadow: 0 0 0 3px rgba(242, 140, 0, 0.1);
+}
+
+.form-group input.error {
+  border-color: #ef4444;
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin-top: var(--space-1);
+  display: none;
+}
+
+.error-message.show {
+  display: block;
+}
+
+.card-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.btn-confirm {
+  width: 100%;
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-full);
+  font-weight: 800;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  min-height: 58px;
+  background: linear-gradient(135deg, var(--green-500) 0%, var(--green-600) 100%);
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.btn-confirm:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Notificação */
+.notification {
+  position: fixed;
+  right: var(--space-4);
+  top: 100px;
+  min-width: 300px;
+  max-width: calc(100vw - 2rem);
+  background: linear-gradient(135deg, var(--green-500) 0%, var(--green-600) 100%);
+  color: var(--white);
+  padding: var(--space-4);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-xl);
+  transform: translateX(calc(100% + 2rem));
+  opacity: 0;
+  transition: all var(--transition-base);
+  z-index: 3000;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.notification::before {
+  content: '✓';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.notification.show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.notification.error {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.notification.error::before {
+  content: '✕';
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+@media (max-width: 1023px) {
+  header {
+    grid-template-columns: 1fr auto;
+  }
+  
+  nav {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+@media (max-width: 767px) {
+  header {
+    padding: var(--space-4) 3%;
+    gap: var(--space-3);
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .logo img {
+    width: 50px;
+    height: 50px;
+  }
+
+  nav a {
+    font-size: 1rem;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .perfil-btn {
+    font-size: 1rem;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .perfil-btn img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .card-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .notification {
+    right: var(--space-2);
+    left: var(--space-2);
+    min-width: auto;
+  }
+  
+  .page-header {
+    border-radius: 30px;
+    padding: 2rem 1.5rem;
+  }
+  
+  .card {
+    padding: 2rem 1.5rem;
+  }
+  
+  .card-badge {
+    top: -15px;
+    right: 1rem;
+    padding: 0.4rem 1rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .card {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .card-badge {
+    font-size: 0.65rem;
+    padding: 0.4rem 0.8rem;
+    top: -12px;
+  }
+  
+  .logo {
+    font-size: 1.125rem;
+  }
+
+  
+  .perfil-btn {
+    font-size: 0.9375rem;
+    padding: var(--space-2) var(--space-3);
+  }
+  
+  .perfil-btn img {
+    width: 45px;
+    height: 45px;
+  }
+  
+  nav a {
+    font-size: 0.9375rem;
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+/* Utilitários */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <!-- Header -->
+    <header role="banner">
+        <a href="./" class="logo" aria-label="ValidaDelivery - Ir para página inicial">
+            <img src="img/Captura de tela 2025-10-06 162710.png" alt="Logo ValidaDelivery" class="logo-icon">
+            <span class="logo-text">ValidaDelivery</span>
+        </a>
+
+        <nav role="navigation" aria-label="Navegação principal">
+            <a href="./teladepedidos.html" class="nav-link">
+                <span>Início</span>
+            </a>
+            <a href="./pontos.html" class="nav-link">
+                <span>Pontos</span>
+            </a>
+            <a href="./passse.html" class="nav-link active">
+                <span>Passe</span>
+            </a>
+            <a href="./ecoponto.html" class="nav-link" aria-current="page">
+                <span>Ecopontos</span>
+            </a>
+        </nav>
+
+       <a href="./perfil.html" class="perfil" aria-label="Acessar perfil">
+            <h1>👤</h1>
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main role="main" id="main-content">
+        <!-- Page Header -->
+        <header class="page-header">
+            <h1 class="page-title">Escolha seu Passe</h1>
+            <p class="page-subtitle">Desbloqueie benefícios exclusivos e economize nas suas entregas</p>
+        </header>
+
+        <!-- Cards Container -->
+        <section class="cards-container" aria-label="Planos disponíveis">
+
+            <!-- CARD STARTER (VERDE) -->
+            <article class="card starter" itemscope itemtype="https://schema.org/Product">
+                <div class="card-badge starter-badge">GRÁTIS</div>
+
+                <div class="plan-icon" aria-hidden="true">
+                    <svg width="80" height="80" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 10 L35 23 L48 28 L35 33 L30 46 L25 33 L12 28 L25 23 Z" fill="#10b981"/>
+                    </svg>
+                </div>
+
+                <h2 class="pricing-plan" itemprop="name">STARTER</h2>
+
+                <div class="price-value" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                    <meta itemprop="priceCurrency" content="BRL">
+                    <meta itemprop="price" content="0">
+                    <span class="price-number">R$0</span>
+                    <span class="price-period">/mês</span>
+                </div>
+
+                <p class="pricing-note">Grátis para sempre</p>
+
+                <ul class="check-list" aria-label="Recursos do plano Starter">
+                    <li class="check-list-item">
+                        <span>Entregas ilimitadas</span>
+                    </li>
+                    <li class="check-list-item">
+                        <span>Rastreamento básico</span>
+                    </li>
+                    <li class="check-list-item">
+                        <span>Suporte por email</span>
+                    </li>
+                    <li class="check-list-item">
+                        <span>Acúmulo de pontos</span>
+                    </li>
+                    <li class="check-list-item">
+                        <span>Acesso a ecopontos</span>
+                    </li>
+                </ul>
+
+                <button class="btn-purchase" type="button" data-plan="Starter" data-price="R$0" data-type="free"
+                    aria-label="Selecionar plano Starter gratuito">
+                    Começar Grátis
+                </button>
+            </article>
+
+            <!-- CARD PRO (ROSA) -->
+            <article class="card pro" itemscope itemtype="https://schema.org/Product">
+                <div class="card-badge pro-badge">🔥 MAIS POPULAR</div>
+
+                <div class="plan-icon" aria-hidden="true">
+                    <svg width="80" height="80" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 6 L35 20 L49 25 L40 35 L42 49 L30 41 L18 49 L20 35 L11 25 L25 20 Z" fill="#ec4899"/>
+                    </svg>
+                </div>
+
+                <h2 class="pricing-plan" itemprop="name">PRO</h2>
+
+                <div class="price-value" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                    <meta itemprop="priceCurrency" content="BRL">
+                    <meta itemprop="price" content="29">
+                    <span class="price-number">R$29</span>
+                    <span class="price-period">/mês</span>
+                </div>
+
+                <p class="pricing-note">Melhor custo-benefício</p>
+
+                <ul class="check-list" aria-label="Recursos do plano Pro">
+                    <li class="check-list-item">
+                        <span>Tudo do Starter +</span>
+                    </li>
+                    <li class="check-list-item">
+                        <span>Frete grátis ilimitado</span>
+                    </li>
+                    <li class="check-list-item">
+                        <span>Prioridade na entrega</span>
+                    </li>
+                    <li class="check-list-item">
+                        <span>Suporte prioritário 24/7</span>
+                    </li>
+                    <li class="check-list-item">
+                        <span>Pontos em dobro</span>
+                    </li>
+                </ul>
+
+                <button class="btn-purchase" type="button" data-plan="Pro" data-price="R$29" data-type="paid"
+                    aria-label="Selecionar plano Pro por R$29 por mês">
+                    Assinar Agora
+                </button>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- MODAL DE PAGAMENTO -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Finalizar Compra</h2>
+                <button class="modal-close" type="button" aria-label="Fechar modal de pagamento">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+
+                <!-- Plan Summary -->
+                <section class="plan-summary" aria-label="Resumo do plano selecionado">
+                    <h3 id="planName">Plano Pro</h3>
+                    <div class="price" id="planPrice" aria-live="polite">R$29/mês</div>
+                </section>
+
+                <!-- Payment Form -->
+                <form id="paymentForm" novalidate aria-label="Formulário de pagamento">
+
+                    <!-- Card Name -->
+                    <div class="form-group">
+                        <label for="cardName">
+                            Nome no cartão <span class="required">*</span>
+                        </label>
+                        <input type="text" id="cardName" name="cardName" required autocomplete="cc-name"
+                            placeholder="Nome como está no cartão">
+                        <span class="error-message" id="cardNameError">Por favor, insira o nome do titular</span>
+                    </div>
+
+                    <!-- Card Number -->
+                    <div class="form-group">
+                        <label for="cardNumber">
+                            Número do cartão <span class="required">*</span>
+                        </label>
+                        <input type="text" id="cardNumber" name="cardNumber" required autocomplete="cc-number"
+                            placeholder="1234 5678 9012 3456" maxlength="19">
+                        <span class="error-message" id="cardNumberError">Número do cartão inválido</span>
+                    </div>
+
+                    <!-- Expiry and CVV -->
+                    <div class="card-inputs">
+                        <div class="form-group">
+                            <label for="cardExpiry">
+                                Validade <span class="required">*</span>
+                            </label>
+                            <input type="text" id="cardExpiry" name="cardExpiry" required autocomplete="cc-exp"
+                                placeholder="MM/AA" maxlength="5">
+                            <span class="error-message" id="cardExpiryError">Data inválida</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cardCvv">
+                                CVV <span class="required">*</span>
+                            </label>
+                            <input type="text" id="cardCvv" name="cardCvv" required autocomplete="cc-csc"
+                                placeholder="123" maxlength="4">
+                            <span class="error-message" id="cardCvvError">CVV inválido</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-confirm">
+                        Confirmar Pagamento
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Notificação -->
+    <div class="notification" id="notification" role="alert" aria-live="assertive"></div>
+    
+    <script>
+        // Elementos do DOM
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalClose = document.querySelector('.modal-close');
+        const paymentForm = document.getElementById('paymentForm');
+        const notification = document.getElementById('notification');
+        const purchaseButtons = document.querySelectorAll('.btn-purchase');
+
+        let selectedPlan = null;
+
+        // Abrir modal
+        purchaseButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const planType = this.dataset.type;
+                const planName = this.dataset.plan;
+                const planPrice = this.dataset.price;
+
+                selectedPlan = { name: planName, price: planPrice, type: planType };
+
+                if (planType === 'free') {
+                    showNotification('Plano Starter ativado com sucesso!');
+                } else {
+                    openModal(planName, planPrice);
+                }
+            });
+        });
+
+        function openModal(planName, planPrice) {
+            document.getElementById('planName').textContent = `Plano ${planName}`;
+            document.getElementById('planPrice').textContent = `${planPrice}/mês`;
+            modalOverlay.classList.add('active');
+            document.body.classList.add('no-scroll');
+            modalOverlay.setAttribute('aria-hidden', 'false');
+        }
+
+        // Fechar modal
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+            document.body.classList.remove('no-scroll');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+            paymentForm.reset();
+            clearErrors();
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', function(e) {
+            if (e.target === modalOverlay) {
+                closeModal();
+            }
+        });
+
+        // Formatação de inputs
+        const cardNumberInput = document.getElementById('cardNumber');
+        const cardExpiryInput = document.getElementById('cardExpiry');
+        const cardCvvInput = document.getElementById('cardCvv');
+
+        cardNumberInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s/g, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        });
+
+        cardExpiryInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        cardCvvInput.addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Validação do formulário
+        function validateForm() {
+            let isValid = true;
+            clearErrors();
+
+            const cardName = document.getElementById('cardName').value.trim();
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const cardExpiry = document.getElementById('cardExpiry').value;
+            const cardCvv = document.getElementById('cardCvv').value;
+
+            if (!cardName || cardName.length < 3) {
+                showError('cardName', 'Por favor, insira o nome do titular');
+                isValid = false;
+            }
+
+            if (!cardNumber || cardNumber.length < 13) {
+                showError('cardNumber', 'Número do cartão inválido');
+                isValid = false;
+            }
+
+            const expiryRegex = /^(0[1-9]|1[0-2])\/([0-9]{2})$/;
+            if (!expiryRegex.test(cardExpiry)) {
+                showError('cardExpiry', 'Data inválida (MM/AA)');
+                isValid = false;
+            }
+
+            if (!cardCvv || cardCvv.length < 3) {
+                showError('cardCvv', 'CVV inválido');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + 'Error');
+            field.classList.add('error');
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+
+        function clearErrors() {
+            const errorMessages = document.querySelectorAll('.error-message');
+            const errorInputs = document.querySelectorAll('.error');
+            errorMessages.forEach(msg => msg.classList.remove('show'));
+            errorInputs.forEach(input => input.classList.remove('error'));
+        }
+
+        // Submit do formulário
+        paymentForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (validateForm()) {
+                closeModal();
+                showNotification(`Plano ${selectedPlan.name} ativado com sucesso!`);
+                paymentForm.reset();
+            }
+        });
+
+        // Notificação
+        function showNotification(message, isError = false) {
+            notification.textContent = message;
+            notification.classList.toggle('error', isError);
+            notification.classList.add('show');
+
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+    </script>
+    <img src="img/acessibilidade-768x512-removebg-preview.png" width="100">
+</body>
+</html>
